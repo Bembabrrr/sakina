@@ -61,6 +61,23 @@ body.nomini #mini{display:none}
 .card .cov{width:140px;height:140px;font-size:62px}
 .card b{display:block;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card span{font-size:12px;color:var(--sub)}
+.dhero{padding:26px 20px 10px;text-align:center;background:linear-gradient(180deg,var(--curbg),transparent)}
+.dhero .dar{font-size:34px;color:var(--gold);line-height:1.2}
+.dhero h1{font-size:34px;font-weight:900;letter-spacing:.5px;margin:2px 0 6px;padding:0}
+.dhero p{color:var(--sub);font-size:13.5px;line-height:1.45;max-width:320px;margin:0 auto}
+.dtools{display:flex;gap:8px;padding:2px 16px 10px;flex-wrap:wrap}
+.dcat{margin:8px 12px;background:var(--s1);border-radius:16px;overflow:hidden;border:1px solid var(--bd)}
+.dch{display:flex;align-items:center;gap:12px;width:100%;padding:14px;text-align:left;color:var(--tx)}
+.dci{font-size:24px;width:44px;height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;flex:none}
+.dcn{flex:1;min-width:0}.dcn b{display:block;font-size:17px;font-weight:800}.dcn small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.dcv{font-size:20px;color:var(--gold);transition:transform .2s}.dcat.open .dcv{transform:rotate(180deg)}
+.dcb{display:none;border-top:1px solid var(--bd)}.dcat.open .dcb{display:block}
+.dcb .vh .vn{background:none;font-size:16px;font-weight:800;color:var(--tx);text-align:left;padding:0}
+.dcb .v:last-child{border-bottom:0}
+.dref{color:var(--gold);font-size:12px;margin-bottom:4px}
+.exb{background:var(--s2);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--gold);margin-right:4px}
+.dex{display:none;margin-top:10px;background:var(--s2);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.dex b{color:var(--gold)}.v.exo .dex{display:block}.v.exo .exb{background:var(--gold);color:var(--on)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
 .chip{flex:none;background:var(--s2);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600}
 .chip.on{background:var(--ac);color:var(--on)}
@@ -379,6 +396,7 @@ function buildQ(src) {
     const [s1, a1] = JUZ[src.j-1], [s2, a2] = src.j < 30 ? JUZ[src.j] : [115, 1];
     for (let s = s1; s <= 114 && s <= s2; s++) { const f = s === s1 ? a1 : 1; const t = s === s2 ? a2 - 1 : cnt(s); if (t >= f) seg(s, f, t); }
   } else if (src.k === 'pl') { const p = S.pls.find(x => x.id === src.id); if (p) p.items.forEach(it => seg(it.s, it.f, it.t)); }
+  else if (src.k === 'dm') [112,113,114].forEach(s => seg(s, 1, cnt(s)));
   else if (src.k === 'fav') S.fav.forEach(k => { const [s, a] = k.split(':').map(Number); q.push([s, a]); });
   else if (src.k === 'pg') {   // lecture continue à partir d'une page (ou d'un verset st) jusqu'à la fin du Coran
     const st = src.st ? src.st[0] * 1000 + src.st[1] : 0;
@@ -503,7 +521,7 @@ let NAV = [{r:'home'}];
 const cur = () => NAV[NAV.length - 1];
 function go(r, p) { cur().sc = $('#view').scrollTop; NAV.push(Object.assign({r}, p)); render(); $('#view').scrollTop = 0; }
 function tab(r) { NAV = [{r}]; render(); $('#view').scrollTop = 0; }
-const LR = ['lect','lidx','lbm'];
+const LR = ['lect','lidx','lbm','ldua'];
 const inLec = () => LR.includes(NAV[0].r);
 const SAVED = {ec:[{r:'home'}], le:[{r:'lect'}]};
 function side(k) {
@@ -629,7 +647,126 @@ function vRand() {
   if (d.t - d.f <= 8) for (let a = d.f; a <= d.t; a++) h += vRow(d.s, a);
   return h;
 }
-function vHome() {
+/* ================= Invocations (douas) ================= */
+const DUAS = [
+ ['Protection', [
+  {n:'Ayat al-Kursi', s:2, f:255, e:255},
+  {n:'Fin de la Baqara (Âmana r-Rasûl)', s:2, f:285, e:286},
+  {n:'Les trois protections : Ikhlâs, Falaq, Nâs', multi:[112,113,114]},
+  {n:'Hasbiyallâhu', ar:'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', tr:'Hasbiya Llâhu lâ ilâha illâ Huwa, ‘alayhi tawakkaltu wa Huwa Rabbu l-‘arshi l-‘aẓîm', fr:'Allah me suffit : il n’y a de divinité que Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.', src:'Coran 9:129'},
+  {n:'Bismillâh de protection (matin et soir, 3 fois)', ar:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', tr:'Bismi Llâhi lladhî lâ yaḍurru ma‘a smihi shay’un fî l-arḍi wa lâ fî s-samâ’i wa Huwa s-Samî‘u l-‘Alîm', fr:'Au nom d’Allah, avec le nom duquel rien ne peut nuire, ni sur terre ni dans le ciel. Il est l’Audient, l’Omniscient.', src:'Abû Dâwûd, at-Tirmidhî'}
+ ]],
+ ['Rabbanâ (invocations du Coran)', [
+  {n:'Le bien ici-bas et dans l’au-delà', s:2, f:201, e:201},
+  {n:'Accepte de nous', s:2, f:127, e:128},
+  {n:'Patience et fermeté', s:2, f:250, e:250},
+  {n:'Ne laisse pas dévier nos cœurs', s:3, f:8, e:8},
+  {n:'Pardonne-nous nos péchés', s:3, f:16, e:16},
+  {n:'Nos excès et nos pas fermes', s:3, f:147, e:147},
+  {n:'Nous avons été injustes envers nous-mêmes', s:7, f:23, e:23},
+  {n:'Établir la prière, pardon pour les parents', s:14, f:40, e:41},
+  {n:'Joie des épouses et des enfants', s:25, f:74, e:74},
+  {n:'Pardon pour nos frères, pas de rancune', s:59, f:10, e:10},
+  {n:'Parfais-nous notre lumière', s:66, f:8, e:8},
+  {n:'Miséricorde et droiture (les gens de la caverne)', s:18, f:10, e:10},
+  {n:'Rabbanâ lâ tu’âkhidhnâ (fin de la Baqara)', s:2, f:286, e:286},
+  {n:'Miséricorde et science pour tous (les anges)', s:40, f:7, e:7}
+ ]],
+ ['Invocations des prophètes', [
+  {n:'Yûnus : Lâ ilâha illâ Anta', s:21, f:87, e:87},
+  {n:'Ayyûb : le mal m’a touché', s:21, f:83, e:83},
+  {n:'Mûsâ : ouvre-moi la poitrine', s:20, f:25, e:28},
+  {n:'Mûsâ : j’ai besoin du bien que Tu m’envoies', s:28, f:24, e:24},
+  {n:'Nûh : pardonne-moi, ainsi qu’à mes parents', s:71, f:28, e:28},
+  {n:'Pour les parents : Rabbi rḥamhumâ', s:17, f:24, e:24},
+  {n:'Rabbi zidnî ‘ilmâ (augmente ma science)', s:20, f:114, e:114},
+  {n:'Rabbi ighfir wa rḥam', s:23, f:118, e:118}
+ ]],
+ ['Prière sur le Prophète ﷺ et pardon', [
+  {n:'Salât Tunjina', ar:'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ', tr:'Allâhumma ṣalli ‘alâ sayyidinâ Muḥammad, ṣalâtan tunjînâ bihâ min jamî‘i l-ahwâli wa l-âfât, wa taqḍî lanâ bihâ jamî‘a l-ḥâjât, wa tuṭahhirunâ bihâ min jamî‘i s-sayyi’ât, wa tarfa‘unâ bihâ ‘indaka a‘la d-darajât, wa tuballighunâ bihâ aqṣa l-ghâyât min jamî‘i l-khayrât fî l-ḥayâti wa ba‘da l-mamât', fr:'Ô Allah, prie sur notre maître Muhammad d’une prière par laquelle Tu nous sauves de toutes les frayeurs et calamités, Tu réponds à tous nos besoins, Tu nous purifies de tous les péchés, Tu nous élèves auprès de Toi aux plus hauts degrés et Tu nous fais atteindre le terme de tous les biens, dans cette vie et après la mort.', src:'Formule non rapportée dans les hadiths (attribuée à un rêve du cheikh Mûsâ Dharîr)'},
+  {n:'Sayyid al-istighfâr (le maître du pardon)', ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', tr:'Allâhumma Anta Rabbî lâ ilâha illâ Anta, khalaqtanî wa anâ ‘abduka, wa anâ ‘alâ ‘ahdika wa wa‘dika mastaṭa‘t, a‘ûdhu bika min sharri mâ ṣana‘t, abû’u laka bi ni‘matika ‘alayya wa abû’u bi dhanbî faghfir lî, fa innahu lâ yaghfiru dh-dhunûba illâ Anta', fr:'Ô Allah, Tu es mon Seigneur, il n’y a de divinité que Toi. Tu m’as créé et je suis Ton serviteur, fidèle à mon engagement et à Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j’ai commis. Je reconnais Ton bienfait envers moi et je reconnais mon péché : pardonne-moi, car nul ne pardonne les péchés en dehors de Toi.', src:'Al-Bukhârî (matin et soir)'}
+ ]],
+ ['Après la prière', [
+  {n:'Istighfâr et salut', ar:'أَسْتَغْفِرُ اللَّهَ (٣) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ', tr:'Astaghfiru Llâh (3 fois). Allâhumma Anta s-Salâm wa minka s-salâm, tabârakta yâ Dha l-jalâli wa l-ikrâm', fr:'Je demande pardon à Allah (3 fois). Ô Allah, Tu es la Paix et la paix vient de Toi. Béni sois-Tu, ô Détenteur de majesté et de noblesse.', src:'Muslim'},
+  {n:'Tasbîḥ, taḥmîd, takbîr', ar:'سُبْحَانَ اللَّهِ (٣٣) الْحَمْدُ لِلَّهِ (٣٣) اللَّهُ أَكْبَرُ (٣٣)، ثُمَّ: لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', tr:'Subḥâna Llâh (33), al-ḥamdu li-Llâh (33), Allâhu akbar (33), puis : Lâ ilâha illa Llâhu waḥdahu lâ sharîka lah, lahu l-mulku wa lahu l-ḥamdu wa Huwa ‘alâ kulli shay’in qadîr', fr:'Gloire à Allah (33), louange à Allah (33), Allah est le plus grand (33), puis : il n’y a de divinité qu’Allah, seul, sans associé. À Lui la royauté et la louange, et Il est capable de tout.', src:'Muslim'}
+ ]],
+ ['Au quotidien', [
+  {n:'Pour le réconfort et l’aide', ar:'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَٰهَ إِلَّا أَنْتَ', tr:'Allâhumma raḥmataka arjû fa lâ takilnî ilâ nafsî ṭarfata ‘ayn, wa aṣliḥ lî sha’nî kullahu, lâ ilâha illâ Anta', fr:'Ô Allah, c’est Ta miséricorde que j’espère : ne me confie pas à moi-même, ne serait-ce qu’un clin d’œil, et améliore toute ma situation. Il n’y a de divinité que Toi.', src:'Abû Dâwûd'},
+  {n:'Avant de dormir', ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', tr:'Bismika Llâhumma amûtu wa aḥyâ', fr:'C’est en Ton nom, ô Allah, que je meurs et que je vis.', src:'Al-Bukhârî'},
+  {n:'Au réveil', ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', tr:'Al-ḥamdu li-Llâhi lladhî aḥyânâ ba‘da mâ amâtanâ wa ilayhi n-nushûr', fr:'Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c’est vers Lui que sera la résurrection.', src:'Al-Bukhârî'},
+  {n:'En sortant de chez soi', ar:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', tr:'Bismi Llâh, tawakkaltu ‘alâ Llâh, wa lâ ḥawla wa lâ quwwata illâ bi-Llâh', fr:'Au nom d’Allah, je place ma confiance en Allah. Il n’y a de force ni de puissance qu’en Allah.', src:'Abû Dâwûd, at-Tirmidhî'}
+ ]]
+];
+const DUAMETA = [
+ {i:'🛡️', d:'Se placer sous la garde d’Allah', x:[
+  'Le « verset du Trône » (2:255), présenté dans un hadith authentique comme le plus grand verset du Coran. Après chaque prière obligatoire : « rien ne l’empêche d’entrer au Paradis sauf la mort » (an-Nasâ’î, Sunan al-Kubrâ ; jugé authentique par Ibn Ḥibbân et al-Albânî). Avant de dormir : un gardien d’Allah reste auprès de toi jusqu’au matin et le diable ne t’approche pas (Al-Bukhârî).',
+  'Les deux derniers versets de la sourate al-Baqara. Hadith : « Celui qui les récite la nuit, elles lui suffisent » (Al-Bukhârî, Muslim). À lire le soir ou avant de dormir.',
+  'Les sourates 112, 113 et 114. Le Prophète ﷺ les lisait 3 fois matin et soir, et avant de dormir il soufflait dans ses mains après les avoir lues, puis les passait sur le corps (Al-Bukhârî, Abû Dâwûd).',
+  'Verset final de la sourate at-Tawba (9:129), parole de confiance en Allah. Abû Dâwûd la rapporte comme parole du Compagnon Abû ad-Dardâ’ (chaîne de narrateurs fiables) : à dire 7 fois matin et soir. Une version attribuée au Prophète ﷺ existe chez Ibn as-Sunnî, mais elle est discutée.',
+  'À dire 3 fois le matin et 3 fois le soir. Chez Abû Dâwûd (5088, jugé authentique par al-Albânî), celui qui le dit n’est pas touché par un mal soudain jusqu’au soir (ou jusqu’au matin). Chez at-Tirmidhî (3388) : « rien ne lui nuira ».']},
+ {i:'📖', d:'Les « Rabbanâ » : demandes tirées du Coran', x:[
+  'La demande la plus complète : le bien de cette vie et de l’au-delà, et la protection du Feu. Le Prophète ﷺ la répétait souvent, notamment entre le coin yéménite et la Pierre noire.',
+  'Prière d’Ibrâhîm et d’Ismâ‘îl en bâtissant la Ka‘ba : demander qu’Allah accepte l’œuvre, et la soumission pour eux et leur descendance.',
+  'Prière des croyants de Tâlût avant le combat : demander la patience, la fermeté et la victoire.',
+  'Demande de rester guidé : que le cœur ne dévie pas après avoir reçu la guidée. Le Prophète ﷺ disait aussi : « Ô Celui qui retourne les cœurs, affermis mon cœur dans Ta religion ».',
+  'Prière de ceux qui croient : demander le pardon des péchés et la protection du Feu.',
+  'Parole des compagnons des prophètes d’avant, face à l’épreuve : pardon des excès, fermeté des pas et victoire sur les mécréants.',
+  'Prière d’Adam et Hawwâ’ après leur faute : reconnaître son tort et demander la miséricorde. Modèle du repentir.',
+  'Prière d’Ibrâhîm : demander de rester fidèle à la prière et le pardon pour soi, ses parents et les croyants.',
+  'Une des qualités des serviteurs du Miséricordieux : demander une famille qui réjouit les yeux et être un guide pour les pieux.',
+  'Prière de ceux venus après les premiers croyants : pardon pour les frères et un cœur sans rancune envers les croyants.',
+  'Prière des croyants le Jour du Jugement : que leur lumière soit complétée et qu’ils soient pardonnés.',
+  'Prière des jeunes gens réfugiés dans la caverne : demander la miséricorde d’Allah et la droiture dans leur affaire.',
+  'Demande de ne pas être tenu pour responsable de l’oubli ou de l’erreur, ni chargé de ce qu’on ne peut porter. Les deux derniers versets de la Baqara sont aussi recommandés le soir.',
+  'Invocation des anges porteurs du Trône pour les croyants : pardon et protection du châtiment.']},
+ {i:'🌙', d:'Ce que les prophètes ont demandé à Allah', x:[
+  'Invocation de Yûnus dans le ventre de la baleine. Hadith : aucun musulman ne l’invoque pour une chose sans qu’Allah lui réponde (at-Tirmidhî).',
+  'Invocation d’Ayyûb dans sa maladie : s’en remettre à Allah, le plus Miséricordieux. Modèle de patience.',
+  'Invocation de Mûsâ avant d’aller voir Pharaon : demander un cœur ouvert, une mission facilitée et une langue déliée.',
+  'Mûsâ, fatigué et sans ressources, demande à Allah ce dont il a besoin ; Allah lui ouvre aussitôt une porte.',
+  'Invocation de Nûh : pardon pour lui, ses parents et les croyants.',
+  'Pour demander la miséricorde d’Allah pour ses parents, comme ils ont pris soin de nous enfant.',
+  'Courte invocation : demander à Allah d’augmenter la science. Ordre donné au Prophète ﷺ.',
+  'Pardon et miséricorde : une invocation brève, facile à retenir, qui conclut la sourate des Croyants.']},
+ {i:'🤲', d:'Salât sur le Prophète ﷺ et demande de pardon', x:[
+  'Formule de salât sur le Prophète ﷺ, dite « Ṣalât Tunjîna ». Elle n’est rapportée dans aucun hadith : la tradition dit qu’elle fut reçue en rêve par le cheikh Mûsâ Dharîr, mais un rêve ne constitue pas une preuve. Plusieurs savants jugent son sens correct. La salât ibrahimienne, enseignée par le Prophète ﷺ, reste la référence.',
+  'Le « maître des demandes de pardon ». Hadith : celui qui le dit le matin avec foi et meurt dans la journée entre au Paradis ; de même le soir (Al-Bukhârî).']},
+ {i:'🕌', d:'À dire juste après la prière obligatoire', x:[
+  'On dit « Astaghfiru Llâh » 3 fois, puis « Allâhumma anta s-Salâm… », juste après le salut final de la prière (Muslim).',
+  'Dhikr de 33 + 33 + 33 puis la formule de l’unicité : « Ses péchés sont effacés, même s’ils sont comme l’écume de la mer » (Muslim).']},
+ {i:'🌅', d:'Pour les moments de la journée', x:[
+  'Invocation de la personne en détresse : s’en remettre entièrement à Allah (Abû Dâwûd 5090). Jugée hasan par al-Albânî et al-Arna’ût ; certains savants la jugent faible.',
+  'Court dhikr du coucher (Al-Bukhârî) : le Prophète ﷺ le disait en se couchant.',
+  'Au réveil, on remercie Allah de nous avoir rendu la vie après le « petit sommeil » (Al-Bukhârî).',
+  'À dire en quittant la maison : celui qui le fait est guidé, protégé et suffisamment soutenu (Abû Dâwûd, at-Tirmidhî).']}
+];
+function duaCard(d, x) {
+  let h;
+  if (d.multi) h = `<div class="v"><div class="vh"><span class="vn">${esc(d.n)}</span><div class="sp"></div><button class="ic" data-a="duamulti">${I.play}</button></div><div class="chips" style="padding:6px 0 4px">${d.multi.map(n => `<button class="chip" data-a="osurah" data-s="${n}">${SU[n-1][2]}</button>`).join('')}</div></div>`;
+  else if (d.ar) h = `<div class="v"><div class="vh"><span class="vn">${esc(d.n)}</span></div><div class="ara">${d.ar}</div><div class="trn">${esc(d.tr)}</div><div class="frn">${esc(d.fr)}</div><div class="trn" style="opacity:.7;margin-top:6px">${esc(d.src)}</div></div>`;
+  else {
+    h = `<div class="v"><div class="vh"><span class="vn">${esc(d.n)}</span><div class="sp"></div><button class="ic" data-a="duaplay" data-s="${d.s}" data-f="${d.f}" data-e="${d.e}" data-n="${esc(d.n)}">${I.play}</button></div><div class="dref">${SU[d.s-1][2]} ${d.s}:${d.f}${d.e > d.f ? '-' + d.e : ''}</div>`;
+    for (let a = d.f; a <= d.e; a++) h += `<div class="dv"><div class="ara" data-a="duaplay" data-s="${d.s}" data-f="${a}" data-e="${d.e}" data-n="${esc(d.n)}">${Q.a[d.s-1][a-1]} <span class="end">﴿${ar(a)}﴾</span></div><div class="trn">${esc(Q.t[d.s-1][a-1])}</div><div class="frn">${esc(Q.f[d.s-1][a-1])}</div></div>`;
+    h += '</div>';
+  }
+  if (x) {
+    const b = '<button class="exb" data-a="duaex">ⓘ Explication</button>';
+    h = h.includes('<div class="sp"></div>') ? h.replace('<div class="sp"></div>', '<div class="sp"></div>' + b) : h.replace('</span>', '</span><div class="sp"></div>' + b);
+    h = h.replace(/<\/div>$/, `<div class="dex"><b>À savoir</b><br>${esc(x)}</div></div>`);
+  }
+  return h;
+}
+function vDua() {
+  let n = 0; DUAS.forEach(([t, l]) => n += l.length);
+  let h = `<div class="dhero"><div class="dar">أدعية</div><h1>Invocations</h1><p>${n} invocations classées par thème. Touche un thème pour le déplier, ⓘ pour comprendre quand et pourquoi la dire.</p></div>`;
+  h += '<div class="chips">' + DUAS.map(([t], i) => `<button class="chip" data-a="duajump" data-i="${i}">${DUAMETA[i].i} ${esc(t.replace(/ \(.*\)/, ''))}</button>`).join('') + '</div>';
+  h += '<div class="dtools"><button class="chip" data-a="duaall" data-k="1">Tout déplier</button><button class="chip" data-a="duaall" data-k="0">Tout replier</button><button class="chip" data-a="duaexall">ⓘ Toutes les explications</button></div>';
+  DUAS.forEach(([t, l], i) => {
+    const m = DUAMETA[i];
+    h += `<div class="dcat${i === 0 ? ' open' : ''}" id="dc${i}"><button class="dch" data-a="duatog"><span class="dci">${m.i}</span><span class="dcn"><b>${esc(t)}</b><small>${esc(m.d)} · ${l.length}</small></span><span class="dcv">▾</span></button><div class="dcb">${l.map((d, j) => duaCard(d, m.x[j])).join('')}</div></div>`;
+  });
+  return h;
+}function vHome() {
   const hr = new Date().getHours(), hi = hr < 5 ? 'Bonne nuit' : hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir';
   let h = `<div style="display:flex;align-items:center"><h1 style="flex:1">${hi}</h1><button class="ic" data-a="settings" style="margin-right:8px">${I.gear}</button></div>`;
   const tiles = [`<button class="tile" data-a="ofav">${favcov(56)}Versets favoris</button>`];
@@ -882,7 +1019,7 @@ function render() {
   switch (c.r) {
     case 'home': h = vHome(); break; case 'surahs': h = vSurahs(); break; case 'search': h = vSearch(); break;
     case 'lib': h = vLib(); break; case 'surah': h = vSurah(); break; case 'juz': h = vJuz(); break;
-    case 'daily': h = vDaily(); break; case 'rand': h = vRand(); break;
+    case 'daily': h = vDaily(); break; case 'rand': h = vRand(); break; case 'dua': case 'ldua': h = vDua(); break;
     case 'fav': h = vFav(); break; case 'pl': h = vPl(); break;
     case 'lect': h = vLect(); break; case 'lidx': h = vLidx(); break; case 'lbm': h = vLbm(); break; case 'page': h = vPage(); break;
   }
@@ -891,7 +1028,7 @@ function render() {
   if (c.r === 'page' && S.rview === 'mushaf') { v.scrollTop = 0; fitMushaf(); }
   document.body.classList.toggle('rdfs', !!RD.fs && c.r === 'page');
   const pr = $('#prange'); if (pr) { pr.oninput = () => { $('#prv').textContent = 'Page ' + pr.value; }; pr.onchange = () => openPage(+pr.value); }
-  const lec = inLec(), tabs = lec ? [['lect','Accueil','home'],['lidx','Index','list'],['lbm','Signets','bm'],['','Aller à','search']] : [['home','Accueil','home'],['surahs','Sourates','book'],['search','Recherche','search'],['rand','Hasard','dice'],['lib','Bibliothèque','lib']];
+  const lec = inLec(), tabs = lec ? [['lect','Accueil','home'],['lidx','Index','list'],['lbm','Signets','bm'],['ldua','Invocations','heart'],['','Aller à','search']] : [['home','Accueil','home'],['surahs','Sourates','book'],['search','Recherche','search'],['rand','Hasard','dice'],['dua','Invocations','heart'],['lib','Bibliothèque','lib']];
   $('#nav').innerHTML = tabs.map(([r, l, ic]) => `<button data-a="${r ? 'tab' : 'goto'}" data-r="${r}" class="${r === NAV[0].r ? 'on' : ''}">${I[ic]}${l}</button>`).join('');
   $('#seg').innerHTML = [['ec','Écoute','play'],['le','Lecture','read']].map(([k, l, ic]) => `<button data-a="side" data-k="${k}" class="${(k === 'le') === lec ? 'on' : ''}">${I[ic]}${l}</button>`).join('');
   document.body.classList.toggle('lec', lec);
@@ -1026,6 +1163,12 @@ const ACT = {
   dplay: () => { const d = daily(); if (d) playSrc({k:'s', s:d.s, f:d.f, t:d.t}, 0, dRef(d)); },
   hzmode: el => { S.hz = el.dataset.k; save(); RND = null; render(); },
   hznext: () => { draw(); render(); $('#view').scrollTop = 0; },
+  duatog: el => el.closest('.dcat').classList.toggle('open'),
+  duaex: el => el.closest('.v').classList.toggle('exo'),
+  duaall: el => document.querySelectorAll('.dcat').forEach(e => e.classList.toggle('open', el.dataset.k === '1')),
+  duaexall: () => { const v = [...document.querySelectorAll('.dcb .v')], on = v.some(e => !e.classList.contains('exo')); document.querySelectorAll('.dcat').forEach(e => e.classList.add('open')); v.forEach(e => e.classList.toggle('exo', on)); },
+  duajump: el => { const e = document.getElementById('dc' + el.dataset.i); e.classList.add('open'); e.scrollIntoView({block:'start', behavior:'smooth'}); },  duaplay: el => playSrc({k:'s', s:+el.dataset.s, f:+el.dataset.f, t:+el.dataset.e}, 0, el.dataset.n),
+  duamulti: () => playSrc({k:'dm'}, 0, 'Ikhlâs, Falaq, Nâs'),
   hzplay: () => playSrc({k:'s', s:RND.s, f:RND.f, t:RND.t}, 0, dRef(RND)),
   hzopen: () => { const d = RND; go('surah', {s: d.s}); setTimeout(() => { const e = document.getElementById('v' + d.s + '_' + d.f); if (e && d.f > 1) e.scrollIntoView({block:'center'}); }, 80); },
   ssort: el => { const k = el.dataset.k; if (S.sort === k) S.sortRev = !S.sortRev; else { S.sort = k; S.sortRev = false; } save(); render(); },

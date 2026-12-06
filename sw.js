@@ -1,6 +1,6 @@
 /* Hors-ligne : l'appli est mise en cache, les pages du Mushaf sont gardées dès qu'elles sont vues.
    L'audio est géré par l'appli elle-même (cache « sakina-audio »). */
-const VERSION = 'b687ff3311', SHELL = 'sakina-app-' + VERSION;
+const VERSION = '7c7779bcf3', SHELL = 'sakina-app-' + VERSION;
 const FILES = ['./', 'index.html', 'web.js', 'quran.js', 'pages.js', 'crop.js', 'manifest.webmanifest', 'icone-180.png', 'icone-512.png', 'polices/Amiri-Regular.ttf', 'polices/NotoNaskhArabic.ttf'];
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sakina-app-') && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));
