@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#121212">
+<title>Sakina</title>
+<style>
+@font-face{font-family:Amiri;src:url(polices/Amiri-Regular.ttf)}
+@font-face{font-family:Naskh;src:url(polices/NotoNaskhArabic.ttf)}
+:root{--bg:#121212;--s1:#1a1a1a;--s2:#242424;--s3:#2f2f2f;--tx:#fff;--sub:#b3b3b3;--ac:#1ed760;--gold:#e9c46a;--cream:#f6efdc;--on:#000;--nav:#0b0b0bee;--mini:#3a2f1c;--ov:#ffffff1c;--bd:#ffffff12;--curbg:#1ed76018}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:system-ui,Roboto,"Segoe UI",sans-serif;overflow:hidden}
+body{max-width:520px;margin:0 auto;position:relative}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:1em;height:1em;fill:currentColor;display:block}
+#view{position:absolute;inset:0 0 calc(56px + 64px) 0;overflow-y:auto;padding-bottom:20px;scroll-behavior:auto}
+body.nomini #view{bottom:56px}
+.pad{padding:0 16px}
+h1{font-size:26px;font-weight:800;padding:18px 16px 6px}
+h2{font-size:20px;font-weight:800;padding:20px 16px 10px}
+.sub{color:var(--sub);font-size:13px}
+.ic{width:40px;height:40px;display:grid;place-items:center;font-size:24px;border-radius:50%}
+.ic:active{background:var(--s3)}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,#000 40%);display:flex;z-index:20;background:var(--nav)}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--sub);min-width:0;padding:0}
+#nav button svg{font-size:24px}
+#nav button.on{color:var(--tx)}
+/* mini */
+#mini{position:absolute;left:8px;right:8px;bottom:60px;height:60px;border-radius:10px;background:var(--mini);display:flex;align-items:center;gap:10px;padding:0 6px 0 8px;z-index:19;overflow:hidden}
+body.nomini #mini{display:none}
+#mini .mt{flex:1;min-width:0}
+#mini .mt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mt span{font-size:12px;color:var(--sub)}
+#mini .mar{font-family:Amiri,Naskh,serif;font-size:20px;direction:rtl;color:var(--cream);max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .bar{position:absolute;left:8px;right:8px;bottom:0;height:2px;background:var(--ov)}
+#mini .bar i{display:block;height:100%;background:var(--tx);width:0}
+.cov{border-radius:8px;display:grid;place-items:center;flex:none;position:relative;overflow:hidden;font-family:Amiri,Naskh,serif;color:#f6efdc}
+.cov b{font-size:.5em;position:absolute;left:6%;top:4%;font-family:system-ui;opacity:.75}
+/* listes */
+.row{display:flex;align-items:center;gap:12px;padding:8px 16px;width:100%;text-align:left}
+.row:active{background:var(--s1)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:12.5px;color:var(--sub)}
+.row .ra{font-family:Amiri,Naskh,serif;font-size:22px;color:var(--cream)}
+.row.cur .t b{color:var(--ac)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.bmb.on{color:var(--ac)}
+.daily{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px;padding:10px;text-align:left;border-radius:10px;background:linear-gradient(135deg,var(--s3),var(--s1));border:1px solid var(--gold)}
+.daily .t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.daily .dw{font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dtag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--gold)}
+.why{margin:10px 16px;padding:12px 14px;border-radius:10px;background:var(--s2);font-size:14px;line-height:1.45;border-left:3px solid var(--gold)}
+.tile{display:flex;align-items:center;gap:10px;background:var(--s2);border-radius:6px;overflow:hidden;height:56px;text-align:left;font-weight:700;font-size:13.5px;padding-right:8px}
+.tile:active{background:var(--s3)}
+.tile .cov{width:56px;height:56px;border-radius:0;font-size:26px}
+.hs{display:flex;gap:14px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.card{width:140px;flex:none;text-align:left}
+.card .cov{width:140px;height:140px;font-size:62px}
+.card b{display:block;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card span{font-size:12px;color:var(--sub)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+.chip{flex:none;background:var(--s2);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600}
+.chip.on{background:var(--ac);color:var(--on)}
+.chip:active{background:var(--s3)}
+/* sourate */
+.hero{display:flex;flex-direction:column;align-items:center;padding:6px 16px 4px;text-align:center}
+.hero .cov{width:190px;height:190px;font-size:84px;box-shadow:0 10px 40px #0009}
+.hero h1{padding:14px 0 2px;font-size:24px}
+.acts{display:flex;align-items:center;gap:6px;padding:6px 12px;width:100%}
+.acts .sp{flex:1}
+.big{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:30px}
+.big:active{transform:scale(.94)}
+.bism{font-family:Amiri,Naskh,serif;text-align:center;font-size:30px;color:var(--gold);padding:14px 10px 6px;direction:rtl}
+.v{padding:12px 16px 14px;border-bottom:1px solid var(--bd)}
+.v.cur{background:var(--curbg);box-shadow:inset 3px 0 0 var(--ac)}
+.vh{display:flex;align-items:center;gap:4px;color:var(--sub);font-size:12px;margin-bottom:2px}
+.vh .vn{background:var(--s2);border-radius:99px;min-width:28px;text-align:center;padding:3px 8px;font-weight:700}
+.vh .sp{flex:1}
+.vh .ic{width:34px;height:34px;font-size:20px}
+.ara{font-family:Amiri,Naskh,serif;direction:rtl;text-align:right;line-height:2.1;color:var(--cream);font-size:var(--fs,30px);padding:4px 0}
+.ara .end{color:var(--gold);font-size:.7em;white-space:nowrap}
+.trn{font-size:14px;color:var(--sub);font-style:italic;line-height:1.45;margin-top:4px}
+.frn{font-size:15px;color:var(--tx);line-height:1.5;margin-top:6px}
+body.notr .trn{display:none}body.nofr .frn{display:none}
+.heart{color:var(--sub)}.heart.on{color:var(--ac)}
+/* recherche */
+.sb{margin:14px 16px 8px;background:#fff;color:#000;border-radius:8px;display:flex;align-items:center;padding:0 10px;height:46px;gap:8px}
+.sb input{flex:1;border:0;outline:0;font:inherit;font-size:16px;background:none;color:#000;min-width:0}
+.sb svg{font-size:22px}
+.snip{font-size:13px;color:var(--sub);line-height:1.4;margin-top:2px}
+.snip mark{background:none;color:var(--ac);font-weight:700}
+/* player complet */
+#full{position:absolute;inset:0;z-index:40;background:linear-gradient(var(--mini),var(--bg) 55%);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s ease;visibility:hidden}
+#full.open{transform:none;visibility:visible}
+#full .top{display:flex;align-items:center;padding:6px 8px;gap:4px}
+#full .top .c{flex:1;text-align:center;min-width:0}
+#full .top .c span{font-size:11px;letter-spacing:.08em;color:var(--sub);display:block}
+#full .top .c b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#fbody{flex:1;overflow-y:auto;padding:6px 20px;display:flex;flex-direction:column}
+#fbody .ara{font-size:var(--fs,34px);text-align:center;margin:auto 0 0}
+#fbody .trn,#fbody .frn{text-align:center}
+#fbody .frn{margin-bottom:auto}
+#fbody .bn{text-align:center;color:var(--gold);font-size:12px;margin-bottom:4px}
+.seek{padding:6px 20px 0}
+.seek input{width:100%;accent-color:var(--tx)}
+.seek div{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:-2px}
+.ctl{display:flex;align-items:center;justify-content:space-between;padding:4px 18px}
+.ctl .ic{width:48px;height:48px;font-size:30px}
+.ctl .ic.s{font-size:24px;color:var(--tx)}
+.ctl .big{width:66px;height:66px;background:var(--tx);color:var(--bg);font-size:36px}
+.ctl .ic.on{color:var(--ac)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 14px 18px}
+.pill{background:var(--ov);border-radius:99px;padding:8px 13px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.pill.on{background:var(--ac);color:var(--on)}
+.pill svg{font-size:16px}
+/* sheet */
+#sheetbg{position:absolute;inset:0;background:#000a;z-index:60;display:none}
+#sheet{position:absolute;left:0;right:0;bottom:0;max-height:82%;background:var(--s2);border-radius:16px 16px 0 0;z-index:61;display:none;flex-direction:column;overflow:hidden;max-width:520px;margin:0 auto}
+body.sh #sheetbg,body.sh #sheet{display:flex}
+#sheet h3{padding:16px 18px 8px;font-size:16px}
+#sheet .sb2{overflow-y:auto;padding-bottom:14px}
+#sheet .row{padding:12px 18px}
+#sheet .row svg{font-size:22px;color:var(--sub);flex:none}
+#sheet input[type=text]{width:calc(100% - 36px);margin:8px 18px;padding:12px;border-radius:8px;border:0;background:var(--s3);color:var(--tx);font:inherit;font-size:16px;outline:0}
+#sheet select{background:var(--s3);color:var(--tx);border:0;border-radius:8px;padding:10px;font:inherit;font-size:15px}
+.btn{background:var(--ac);color:var(--on);font-weight:800;border-radius:99px;padding:12px 22px;margin:8px 18px;text-align:center}
+.btn.g{background:var(--s3);color:var(--tx)}
+.two{display:flex;gap:10px;align-items:center;padding:6px 18px}
+.two label{flex:1;font-size:13px;color:var(--sub)}
+.two select{width:100%;margin-top:4px}
+.tog{width:44px;height:26px;border-radius:99px;background:var(--s3);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}
+.tog.on{background:var(--ac)}.tog.on::after{left:21px}
+#toast{position:absolute;left:50%;bottom:140px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:8px;font-size:13.5px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:86%;text-align:center}
+#toast.on{opacity:1}
+.empty{text-align:center;color:var(--sub);padding:40px 30px;line-height:1.5}
+.pbar{height:3px;background:#ffffff30;border-radius:2px;overflow:hidden;width:60px}
+.pbar i{display:block;height:100%;background:var(--ac)}
+/* lecture (pages du Mushaf) */
+.rhead{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:0;padding:4px 4px 4px 6px;border-bottom:1px solid var(--bd)}
+.rhead .c{flex:1;text-align:center;min-width:0;padding:0 4px}
+.rhead .c b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .c span{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.rhead .ic{width:38px;height:38px;font-size:22px}
+.rpage{margin:10px;padding:16px 14px 12px;border-radius:12px;background:var(--rbg);color:var(--rtx);min-height:60vh}
+.mp{direction:rtl;font-family:Amiri,Naskh,serif;text-align:justify;text-align-last:center;line-height:2.25;color:var(--rtx)}
+.mp .ay{cursor:pointer;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mp .ay:active{background:var(--rcur)}
+.mp .ay.cur,.mp .ay.hl{background:var(--rcur)}
+.mp .ay.bk{border-bottom:2px solid var(--rgd)}
+.mp .end{color:var(--rgd);font-size:.7em;white-space:nowrap}
+.sbn{border:2px solid var(--rgd);border-radius:10px;text-align:center;padding:6px 8px 4px;margin:10px 0 6px;color:var(--rgd);line-height:1.6;font-size:1.1em;display:block;text-align-last:center}
+.sbn small{display:block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.04em;opacity:.8}
+.rbism{text-align:center;text-align-last:center;color:var(--rgd);font-size:1em;margin:2px 0 4px}
+.rtrn{font-size:13.5px;line-height:1.5;margin-top:12px;padding-top:10px;border-top:1px solid var(--bd);color:var(--rtx);opacity:.85}
+.rtrn b{color:var(--rgd);margin-right:4px}
+.rnav{display:flex;align-items:center;gap:8px;padding:6px 12px 2px}
+.rnav .btn{flex:1;margin:0;padding:11px 8px;font-size:13.5px}
+.rnav .big{width:52px;height:52px;font-size:28px;flex:none}
+.rrange{padding:6px 18px 10px}
+.rrange input{width:100%;accent-color:var(--ac);direction:rtl}
+.rrange div{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub)}
+.kcard{margin:0 16px;padding:14px;border-radius:12px;background:var(--s2);border:1px solid var(--bd)}
+.kcard .kb{height:8px;border-radius:99px;background:var(--ov);overflow:hidden;margin:10px 0 6px}
+.kcard .kb i{display:block;height:100%;background:var(--ac)}
+.kcard .kr{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub)}
+.kcard .kn{display:flex;gap:8px;margin-top:10px}
+.kcard .kn div{flex:1;background:var(--s1);border-radius:8px;padding:8px;text-align:center;font-size:11.5px;color:var(--sub)}
+.kcard .kn b{display:block;font-size:18px;color:var(--tx)}
+#rdx{display:none;position:absolute;top:8px;right:8px;z-index:30;width:38px;height:38px;border-radius:50%;background:#000a;color:#fff;place-items:center;font-size:18px}
+body.rdfs #rdx{display:grid}
+body.rdfs #nav,body.rdfs #mini{display:none}
+body.rdfs #view{bottom:0}
+body.rdfs .rhead{display:none}
+/* Mushaf : page fixe sans défilement */
+body.mqmode #view{overflow:hidden;padding:0}
+.mqw{height:100%;display:flex;flex-direction:column}
+.mqw .rhead{position:static;flex:none}
+.mqp{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--rbg);color:var(--rtx);padding:4px 6px}
+.mqp.large{padding:2px 0}
+.mqz{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative;touch-action:none}
+.mql{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden;visibility:hidden}
+.mql.ok{visibility:visible}
+.mqimg{position:relative;flex:none}
+.mqimg img{display:block;width:100%;height:100%;pointer-events:none}
+.mqimg.dk img{filter:invert(.94)}
+.mqimg .ay{position:absolute;cursor:pointer;border-radius:3px}
+.mqimg .ay.cur,.mqimg .ay.hl{background:#d8a93c40}
+.mqimg .ay.bk{box-shadow:inset 0 -2px var(--rgd)}
+/* bande du bas : petit lecteur, numéro de page, khatma */
+.mqbar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:3px 10px;background:var(--rbg);color:var(--rtx)}
+.mqbar .l{display:flex;align-items:center;gap:4px}
+.mqbar .pgplay{width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;font-size:20px}
+.mqbar .ic{width:34px;height:34px;font-size:22px;opacity:.6}
+body.nomini .mqbar .mqx{visibility:hidden}
+.mqbar .num{font-size:13px;opacity:.65;padding:6px 18px}
+.mqbar .kh{justify-self:end;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;border:1px solid var(--rgd);color:var(--rgd)}
+.mqbar .kh.on{background:var(--rgd);color:var(--rbg)}
+body.rdfs .mqbar{display:none}
+.rhead .ic.zmb.on{color:var(--ac)}
+/* deux espaces : Écoute / Lecture */
+#seg{position:absolute;left:0;right:0;top:0;height:48px;display:flex;gap:4px;padding:6px 12px;background:var(--bg);z-index:18}
+#seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;background:var(--s2);font-weight:800;font-size:14px;color:var(--sub)}
+#seg button.on{background:var(--ac);color:var(--on)}
+#seg svg{font-size:19px}
+#view,body.nomini #view{top:48px}
+/* côté Lecture : lecteur réduit à une petite pastille */
+body.lec #view{bottom:56px;padding-bottom:70px}
+body.lec #mini{left:auto;right:10px;bottom:64px;height:44px;border-radius:99px;gap:2px;padding:0 4px 0 6px;box-shadow:0 4px 16px #0008}
+body.lec #mini .cov,body.lec #mini .mar,body.lec #mini .mt span,body.lec #mini .toread,body.lec #mini .bar{display:none}
+body.lec #mini .mt{max-width:130px;padding:0 6px}
+body.lec #mini .mt b{font-size:12px}
+/* page du Coran : le plus de place possible */
+body.pg #seg,body.pg #nav,body.pg #mini{display:none}
+body.pg #view,body.pg.nomini #view{top:0;bottom:0}
+body.pg #view{padding-bottom:12px}
+body.pg.mqmode #view{padding:0}
+body.pg .rhead{padding-top:0;padding-bottom:0}
+body.pg .rhead .ic{width:36px;height:36px;font-size:20px}
+body.pg .rhead .c b{font-size:13px}
+body.pg .rhead .c span{font-size:10px}
+body.pg.rdfs .rhead{display:none}
+/* iPhone : encoche et barre du bas */
+body{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);height:auto}
+#mini .toread{font-size:21px;width:34px}
+#mini .mar{max-width:76px}
+.daily+.daily{margin-top:10px}
+</style>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sakina">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}input{-webkit-user-select:text;user-select:text}</style>
+</head>
+<body class="nomini">
+<div id="seg"></div>
+<div id="view"></div>
+<div id="mini"></div>
+<div id="nav"></div>
+<div id="full"></div>
+<div id="sheetbg"></div><div id="sheet"></div>
+<button id="rdx" data-a="rdfs">✕</button>
+<div id="toast"></div>
+<audio id="au" preload="auto"></audio>
+<script src="web.js"></script>
+<script src="quran.js"></script>
+<script src="pages.js"></script>
+<script src="crop.js"></script>
+<script>
+'use strict';
+/* ================= Données ================= */
+const SU = Q.s;                       // [n, arabe, translit, français, nb versets, M|D]
+const AN = window.AN || null;         // pont Android (null dans un navigateur)
+const REC = [
+  {id:'alafasy', n:'Mishary Alafasy', f:'Alafasy_128kbps'},
+  {id:'basit',   n:'Abdul Basit (murattal)', f:'Abdul_Basit_Murattal_192kbps'},
+  {id:'husary',  n:'Al-Husary (lent, pour apprendre)', f:'Husary_128kbps'},
+  {id:'ghamdi',  n:'Saad Al-Ghamdi', f:'Ghamadi_40kbps'},
+  {id:'sudais',  n:'Abderrahman As-Sudais', f:'Abdurrahmaan_As-Sudais_192kbps'}
+];
+const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const POP = [1,2,18,36,55,56,67,78,112,113,114,19,12,32,36];
+const RATES = [0.5,0.6,0.7,0.8,0.9,1,1.1,1.25,1.5,1.75,2];
+const REPS = [1,2,3,5,7,10,0];
+const GAPS = [0,1,2,3,5,'dur'];
+const THEMES = {
+  foret:{n:'Forêt (vert & or)',bg:'#07201a',s1:'#0d2b23',s2:'#123a2f',s3:'#1d4d3d',tx:'#ffffff',sub:'#a9c2b8',ac:'#e0b04c',gold:'#deac48',cream:'#f6efdc',on:'#000',nav:'#04140fee',mini:'#14503f',ov:'#ffffff1c',bd:'#ffffff14',curbg:'#e0b04c1c',light:0},
+  nuit:{n:'Nuit (bleu & lune)',bg:'#0a0e24',s1:'#121838',s2:'#1a2150',s3:'#272f6a',tx:'#ffffff',sub:'#aab0d4',ac:'#f2d58a',gold:'#f2d58a',cream:'#f5f0e1',on:'#000',nav:'#060918ee',mini:'#26307a',ov:'#ffffff1c',bd:'#ffffff14',curbg:'#f2d58a1c',light:0},
+  ondes:{n:'Ondes (turquoise)',bg:'#06343c',s1:'#0a4650',s2:'#0f5963',s3:'#17707a',tx:'#ffffff',sub:'#a7d4d4',ac:'#7fe3d4',gold:'#c8f4ec',cream:'#f1fbf8',on:'#00302b',nav:'#042a30ee',mini:'#1b8a8f',ov:'#ffffff1f',bd:'#ffffff1a',curbg:'#7fe3d41c',light:0},
+  sable:{n:'Sable (crème, clair)',bg:'#f8f1df',s1:'#efe5cb',s2:'#e6d9b8',s3:'#d9c9a2',tx:'#0e2f27',sub:'#5d6b5f',ac:'#0f6b56',gold:'#b8862b',cream:'#0c4034',on:'#ffffff',nav:'#efe5cbee',mini:'#e0d0a8',ov:'#0e2f2318',bd:'#0e2f2318',curbg:'#0f6b5618',light:1},
+  classique:{n:'Classique (sombre & vert vif)',bg:'#121212',s1:'#1a1a1a',s2:'#242424',s3:'#2f2f2f',tx:'#ffffff',sub:'#b3b3b3',ac:'#1ed760',gold:'#e9c46a',cream:'#f6efdc',on:'#000',nav:'#0b0b0bee',mini:'#3a2f1c',ov:'#ffffff1c',bd:'#ffffff12',curbg:'#1ed76018',light:0}
+};
+const DEF = {theme:'nuit',rec:'alafasy',rate:1,rep:1,gap:0,loop:false,tr:true,fr:true,fs:30,bism:true,chain:true,pls:[],fav:[],recent:[],last:null,dl:{},bm:{},bmLast:0,sort:'num',sortRev:false,hz:'pick',bms:[],rp:1,rm:'theme',rfs:28,rbr:100,rview:'mushaf',zm:'full',heard:null,v14:false,rtr:false,kh:null};
+let S = Object.assign({}, DEF);
+try { Object.assign(S, JSON.parse(localStorage.getItem('sakina') || '{}')); } catch(e) {}
+/* signets libres : S.bms = [{id,k:'v'|'p',s,a,p,t}] ; migration des anciens signets par sourate (S.bm) */
+if (!S.v14) { S.v14 = true; if (S.rview === 'page') S.rview = 'mushaf'; }
+if (!Array.isArray(S.bms)) S.bms = [];
+if (S.bm && Object.keys(S.bm).length) { Object.keys(S.bm).forEach((s, i) => S.bms.push({id: Date.now() + i, k:'v', s:+s, a:S.bm[s], p:0, t: Date.now() - i})); S.bm = {}; }
+const hasBm = (s, a) => S.bms.some(b => b.k === 'v' && b.s === s && b.a === a);
+const bmSurah = s => S.bms.filter(b => b.k === 'v' && b.s === s).sort((x, y) => y.t - x.t)[0];
+const bmLastV = () => S.bms.filter(b => b.k === 'v').sort((x, y) => y.t - x.t)[0];
+/* pages du Mushaf : Q.pg[p-1] = [sourate, verset] de début de la page p */
+const PGK = Q.pg.map(x => x[0] * 1000 + x[1]);
+function pageOf(s, a) { const k = s * 1000 + a; let lo = 0, hi = 603; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (PGK[m] <= k) lo = m; else hi = m - 1; } return lo + 1; }
+function pageVerses(p) {
+  const out = [], [s0, a0] = Q.pg[p-1], e = p < 604 ? Q.pg[p] : [115, 1];
+  let s = s0, a = a0;
+  while (s < e[0] || (s === e[0] && a < e[1])) { out.push([s, a]); if (++a > cnt(s)) { s++; a = 1; if (s > 114) break; } }
+  return out;
+}
+const juzOfPage = p => { const [s, a] = Q.pg[p-1]; let j = 1; for (let i = 0; i < 30; i++) if (JUZ[i][0] * 1000 + JUZ[i][1] <= s * 1000 + a) j = i + 1; return j; };
+const hizbOfPage = p => { const [s, a] = Q.pg[p-1], k = s * 1000 + a; let h = 1; for (let i = 0; i < 240; i++) if (Q.hz[i][0] * 1000 + Q.hz[i][1] <= k) h = i + 1; return h; };
+function applyTheme() {
+  const T = THEMES[S.theme] || THEMES.nuit, st = document.documentElement.style;
+  ['bg','s1','s2','s3','tx','sub','ac','gold','cream','on','nav','mini','ov','bd','curbg'].forEach(k => st.setProperty('--' + k, T[k]));
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = T.bg;
+  if (AN && AN.theme) { try { AN.theme(T.bg, !!T.light); } catch(e) {} }
+}
+const save = () => { try { localStorage.setItem('sakina', JSON.stringify(S)); } catch(e) {} };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AD = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n).replace(/\d/g, d => AD[d]);
+const pad = (n, l=3) => String(n).padStart(l, '0');
+const fid = (s, a) => a === 0 ? '001001' : pad(s) + pad(a);
+const cnt = s => SU[s-1][4];
+const txt = (k, s, a) => a === 0 ? Q[k][0][0] : Q[k][s-1][a-1];
+const norm = t => t.normalize('NFD').replace(/[ً-ٰٟۖ-ۭـ̀-ͯ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+const fmt = t => { if (!isFinite(t)) t = 0; t = Math.floor(t); return Math.floor(t/60) + ':' + pad(t%60, 2); };
+
+const I = {
+  bm:'<svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2zm0 15-5-2.2L7 18V5h10z"/></svg>',
+  bmf:'<svg viewBox="0 0 24 24"><path d="M17 3H7a2 2 0 0 0-2 2v16l7-3 7 3V5a2 2 0 0 0-2-2z"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
+  prev:'<svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
+  next:'<svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>',
+  back5:'<svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>',
+  fwd5:'<svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg>',
+  loop:'<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M16.5 3A5.5 5.5 0 0 0 12 5.4 5.5 5.5 0 0 0 7.5 3 5.5 5.5 0 0 0 2 8.5c0 3.8 3.4 6.9 8.6 11.5l1.4 1.3 1.4-1.3C18.6 15.400 22 12.300 22 8.500A5.500 5.500 0 0 0 16.500 3zm-4.400 15.500-.1.1-.1-.1C7.100 14.400 4 11.600 4 8.500 4 6.600 5.600 5 7.500 5c1.500 0 3 1 3.600 2.300h1.800C13.500 6 15 5 16.500 5 18.400 5 20 6.600 20 8.500c0 3.100-3.100 5.900-7.900 10z"/></svg>',
+  heartf:'<svg viewBox="0 0 24 24"><path d="m12 21.350-1.450-1.320C5.400 15.360 2 12.280 2 8.500 2 5.420 4.420 3 7.500 3c1.740 0 3.410.81 4.500 2.090C13.090 3.810 14.760 3 16.500 3 19.580 3 22 5.420 22 8.500c0 3.780-3.400 6.860-8.550 11.540z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>',
+  more:'<svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M7.400 8.600 12 13.200l4.600-4.600L18 10l-6 6-6-6z"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><path d="M15.500 14h-.8l-.3-.3A6.500 6.500 0 1 0 14 15.500l.3.3v.8l5 5 1.500-1.500zm-6 0a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9z"/></svg>',
+  lib:'<svg viewBox="0 0 24 24"><path d="M4 4h2v16H4zm4 0h2v16H8zm4.500.5 1.900-.5 4.100 15.500-1.900.5z"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 4h5v8l-2.500-1.500L6 12z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24"><path d="M12 16 7 11h3V4h4v7h3zm-7 2h14v2H5z"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400z"/></svg>',
+  back:'<svg viewBox="0 0 24 24"><path d="M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20z"/></svg>',
+  timer:'<svg viewBox="0 0 24 24"><path d="M15 1H9v2h6zm-4 13h2V8h-2zm8-.9 1.400-1.400-1.400-1.400A8 8 0 1 0 19 13.100zM12 20a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.500l-1-1h-5l-1 1H5v2h14z"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M7.400 15.400 12 10.800l4.600 4.600L18 14l-6-6-6 6z"/></svg>',
+  mic:'<svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V21h2v-3.100A7 7 0 0 0 19 11z"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><path d="M19.400 13a7.800 7.800 0 0 0 0-2l2.100-1.600-2-3.500-2.500 1a7.300 7.300 0 0 0-1.700-1L15 3.200h-4l-.4 2.700a7.300 7.300 0 0 0-1.700 1l-2.500-1-2 3.500L6.600 11a7.800 7.800 0 0 0 0 2l-2.100 1.600 2 3.500 2.500-1c.5.400 1.100.7 1.700 1l.4 2.700h4l.4-2.700c.6-.3 1.200-.6 1.700-1l2.500 1 2-3.500zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
+  range:'<svg viewBox="0 0 24 24"><path d="M4 5h2v14H4zm14 0h2v14h-2zM8 11h8v2H8zm2-3 -3 4 3 4zm4 0v8l3-4z"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zM3 17h2v2H3zm4 0h14v2H7z"/></svg>',
+  full:'<svg viewBox="0 0 24 24"><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/></svg>',
+  dice:'<svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM7.5 18A1.5 1.5 0 1 1 9 16.500 1.500 1.500 0 0 1 7.500 18zm0-9A1.500 1.500 0 1 1 9 7.500 1.500 1.500 0 0 1 7.500 9zm4.500 4.500A1.500 1.500 0 1 1 13.500 12a1.500 1.500 0 0 1-1.500 1.500zm4.500 4.500a1.500 1.500 0 1 1 1.500-1.500 1.500 1.500 0 0 1-1.500 1.500zm0-9A1.500 1.500 0 1 1 18 7.500 1.500 1.500 0 0 1 16.500 9z"/></svg>',
+  read:'<svg viewBox="0 0 24 24"><path d="M4 5c2-1 5-1 7 1v13c-2-2-5-2-7-1zM20 5c-2-1-5-1-7 1v13c2-2 5-2 7-1z"/></svg>'
+};
+
+/* ================= Aides visuelles ================= */
+function cov(n, size) {
+  const h = [152,43,168,28,190,12,140,50,175,35][n % 10] + (n * 7 % 20);
+  const nm = n === 0 ? '' : SU[n-1][1];
+  return `<div class="cov" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px;background:linear-gradient(135deg,hsl(${h},50%,30%),hsl(${h+25},55%,13%))">${n ? '<b>'+n+'</b>' : ''}<span style="direction:rtl;text-align:center;line-height:1.1;padding:0 4px">${nm}</span></div>`;
+}
+function plcov(p, size) {
+  const h = (p.id * 47) % 360;
+  return `<div class="cov" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px;background:linear-gradient(135deg,hsl(${h},45%,32%),hsl(${h+40},50%,14%))">${I.lib}</div>`;
+}
+function favcov(size) {
+  return `<div class="cov" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px;background:linear-gradient(135deg,#4b2fd6,#9fd3c7);color:#fff">${I.heartf}</div>`;
+}
+let toastT;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000); }
+const recNow = () => REC.find(r => r.id === S.rec) || REC[0];
+
+/* ================= Lecture ================= */
+const au = $('#au');
+const P = {q:[], i:-1, playing:false, rep:S.rep, left:S.rep, src:null, title:'', gt:null, sleep:null, sleepEnd:false, blob:null, tok:0};
+au.preservesPitch = true; au.webkitPreservesPitch = true;
+
+function buildQ(src) {
+  const q = [];
+  const seg = (s, f, t) => { if (f === 1 && s !== 1 && s !== 9 && S.bism) q.push([s, 0]); for (let a = f; a <= t; a++) q.push([s, a]); };
+  if (src.k === 's') seg(src.s, src.f || 1, src.t || cnt(src.s));
+  else if (src.k === 'j') {
+    const [s1, a1] = JUZ[src.j-1], [s2, a2] = src.j < 30 ? JUZ[src.j] : [115, 1];
+    for (let s = s1; s <= 114 && s <= s2; s++) { const f = s === s1 ? a1 : 1; const t = s === s2 ? a2 - 1 : cnt(s); if (t >= f) seg(s, f, t); }
+  } else if (src.k === 'pl') { const p = S.pls.find(x => x.id === src.id); if (p) p.items.forEach(it => seg(it.s, it.f, it.t)); }
+  else if (src.k === 'fav') S.fav.forEach(k => { const [s, a] = k.split(':').map(Number); q.push([s, a]); });
+  else if (src.k === 'pg') {   // lecture continue à partir d'une page (ou d'un verset st) jusqu'à la fin du Coran
+    const st = src.st ? src.st[0] * 1000 + src.st[1] : 0;
+    for (let p = src.p; p <= 604; p++) pageVerses(p).forEach(([s, a]) => {
+      if (s * 1000 + a < st) return;
+      if (a === 1 && s !== 1 && s !== 9 && S.bism) q.push([s, 0]);
+      q.push([s, a]);
+    });
+  }
+  return q;
+}
+function playSrc(src, startIdx, title, loop) {
+  const q = buildQ(src);
+  if (!q.length) { toast('Rien à lire ici'); return; }
+  P.q = q; P.src = src; P.title = title || ''; P.loop = !!loop;
+  let i = startIdx || 0;
+  if (src.k === 's' && src.start) { i = q.findIndex(x => x[0] === src.s && x[1] === src.start); if (i < 0) i = 0; }
+  if (src.k === 's') { S.recent = [src.s].concat(S.recent.filter(x => x !== src.s)).slice(0, 8); }
+  playAt(i);
+}
+function stopTimers() { clearTimeout(P.gt); P.gt = null; }
+function srcUrl(s, a) {
+  const f = recNow().f, id = fid(s, a);
+  const local = AN && (S.dl[f] || []).includes(s);
+  const remote = `https://everyayah.com/data/${f}/${id}.mp3`;
+  return {local: local ? (AN.web ? remote : `/audio/${f}/${id}.mp3`) : null, remote};
+}
+async function loadAudio(s, a) {
+  const my = ++P.tok, u = srcUrl(s, a);
+  let url = u.remote;
+  const ready = u.local && AN.web && AN.ready(u.local);   // iPhone écran verrouillé : pas d'attente
+  if (ready) url = ready;
+  else if (u.local) {
+    try { const r = await (AN.web ? AN.cached(u.local) : fetch(u.local)); if (r && r.ok) { const b = await r.blob(); if (my !== P.tok) return; if (P.blob) URL.revokeObjectURL(P.blob); P.blob = URL.createObjectURL(b); url = P.blob; } } catch(e) {}
+  }
+  if (my !== P.tok) return;
+  au.src = url; au.playbackRate = S.rate; au.preservesPitch = true;
+  au.play().catch(() => {});
+}
+function playAt(i) {
+  stopTimers();
+  if (i < 0 || i >= P.q.length) return;
+  P.i = i; P.left = P.rep; P.playing = true;
+  const [s, a] = P.q[i];
+  loadAudio(s, a);
+  // préchargement du verset suivant
+  const n = P.q[i+1]; if (n) { const pu = srcUrl(n[0], n[1]); if (!pu.local) { fetch(pu.remote, {mode:'no-cors'}).catch(() => {}); } else if (AN.web) AN.preload(pu.local); }
+  S.last = {src: Object.assign({}, P.src, {start: undefined}), i, title: P.title}; S.heard = [s, a || 1]; save();
+  ui(true);
+}
+function toggle() {
+  if (P.i < 0) { resumeLast(); return; }
+  if (P.playing) { au.pause(); P.playing = false; stopTimers(); }
+  else { P.playing = true; if (au.ended || !au.src) playAt(P.i); else au.play().catch(() => {}); }
+  ui();
+}
+function stopAll() { au.pause(); P.playing = false; stopTimers(); ui(); }
+function next(auto) {
+  stopTimers();
+  if (P.i + 1 < P.q.length) { const cs = P.q[P.i][0]; if (P.sleepEnd && P.q[P.i+1][0] !== cs) { sleepNow(); return; } playAt(P.i + 1); return; }
+  if (P.loop) { playAt(0); return; }
+  const src = P.src;
+  if (auto && S.chain && src && src.k === 's' && (src.t || cnt(src.s)) === cnt(src.s) && src.s < 114 && !P.sleepEnd) {
+    P.src = {k:'s', s:src.s + 1}; P.q = buildQ(P.src); P.title = SU[src.s][2]; S.recent = [src.s + 1].concat(S.recent.filter(x => x !== src.s + 1)).slice(0, 8); playAt(0); return;
+  }
+  if (P.sleepEnd) { sleepNow(); return; }
+  P.playing = false; ui();
+}
+function prev() {
+  stopTimers();
+  if (au.currentTime > 2 || P.i === 0) { au.currentTime = 0; if (P.playing) au.play().catch(() => {}); return; }
+  playAt(P.i - 1);
+}
+function seekBy(d) { au.currentTime = Math.max(0, Math.min((au.duration || 1e9), au.currentTime + d)); }
+au.addEventListener('ended', () => {
+  const finish = () => {
+    if (P.rep === 0 || --P.left > 0) { au.currentTime = 0; au.play().catch(() => {}); }
+    else next(true);
+  };
+  const gap = S.gap === 'dur' ? (au.duration / S.rate) * 1000 : S.gap * 1000;
+  if (gap > 0) { P.gt = setTimeout(finish, gap); } else finish();
+});
+au.addEventListener('error', () => { if (P.i >= 0 && P.playing && au.src) { toast('Audio indisponible (connexion ?)'); P.playing = false; ui(); } });
+au.addEventListener('timeupdate', () => {
+  const d = au.duration || 0, c = au.currentTime || 0, pc = d ? c / d * 100 : 0;
+  const b = $('#mini .bar i'); if (b) b.style.width = pc + '%';
+  const r = $('#fseek'); if (r && !r.dataset.drag) { r.value = d ? c / d * 1000 : 0; $('#ft0').textContent = fmt(c); $('#ft1').textContent = fmt(d); }
+});
+function setRate(r) { S.rate = r; au.playbackRate = r; save(); ui(); }
+function sleepNow() { P.sleepEnd = false; clearTimeout(P.sleep); P.sleep = null; stopAll(); toast('Minuteur : lecture arrêtée'); }
+function setSleep(min) {
+  clearTimeout(P.sleep); P.sleep = null; P.sleepEnd = false; P.sleepMin = min;
+  if (min === 'end') { P.sleepEnd = true; toast('Arrêt à la fin de la sourate'); }
+  else if (min > 0) { P.sleep = setTimeout(sleepNow, min * 60000); toast('Arrêt dans ' + min + ' min'); }
+  else toast('Minuteur désactivé');
+  ui();
+}
+function resumeLast() {
+  const l = S.last; if (!l || !l.src) { toast('Choisis une sourate à écouter'); return; }
+  playSrc(l.src, l.i, l.title);
+}
+window.mediaCmd = c => {
+  if (c === 'toggle') toggle();
+  else if (c === 'play') { if (!P.playing) toggle(); else if (au.paused) au.play().catch(() => {}); }
+  else if (c === 'pause') { if (P.playing) toggle(); }
+  else if (c === 'next') next(false);
+  else if (c === 'prev') prev();
+  else if (c === 'bt' && P.playing) { P.btUntil = Date.now() + 20000; P.btTries = 0; }   // voiture qui se connecte
+};
+// son coupé par Android (autre appli, appel) : l'afficher en pause aussi pour la voiture
+au.addEventListener('pause', () => setTimeout(() => {
+  if (P.playing && au.paused && !au.ended && !P.gt && au.readyState >= 2) {
+    // coupé juste après la connexion à la voiture (appli qui se lance seule) : on reprend la main
+    if (Date.now() < P.btUntil && P.btTries < 2) { P.btTries++; setTimeout(() => { if (P.playing) au.play().catch(() => {}); }, 900); return; }
+    P.playing = false; ui();
+  }
+}, 600));
+window.stopAudio = () => {};
+
+/* ================= Navigation ================= */
+let NAV = [{r:'home'}];
+const cur = () => NAV[NAV.length - 1];
+function go(r, p) { cur().sc = $('#view').scrollTop; NAV.push(Object.assign({r}, p)); render(); $('#view').scrollTop = 0; }
+function tab(r) { NAV = [{r}]; render(); $('#view').scrollTop = 0; }
+const LR = ['lect','lidx','lbm'];
+const inLec = () => LR.includes(NAV[0].r);
+const SAVED = {ec:[{r:'home'}], le:[{r:'lect'}]};
+function side(k) {
+  const now = inLec() ? 'le' : 'ec';
+  if (k === now) { tab(k === 'le' ? 'lect' : 'home'); return; }
+  cur().sc = $('#view').scrollTop; SAVED[now] = NAV; NAV = SAVED[k]; RD.fs = false; render(); $('#view').scrollTop = cur().sc || 0;
+}
+function pop() { if (NAV.length > 1) { NAV.pop(); render(); $('#view').scrollTop = cur().sc || 0; return true; } return false; }
+window.handleBack = () => {
+  if (document.body.classList.contains('sh')) { closeSheet(); return true; }
+  if ($('#full').classList.contains('open')) { $('#full').classList.remove('open'); return true; }
+  if (RD.fs) { RD.fs = false; render(); return true; }
+  return pop();
+};
+
+/* ================= Feuilles ================= */
+function openSheet(title, html) { $('#sheet').innerHTML = (title ? `<h3>${title}</h3>` : '') + `<div class="sb2">${html}</div>`; document.body.classList.add('sh'); }
+function closeSheet() { document.body.classList.remove('sh'); }
+$('#sheetbg').onclick = closeSheet;
+function ask(title, val, cb, ok) {
+  openSheet(esc(title), `<input type="text" id="askin" value="${esc(val || '')}" maxlength="40"><div class="btn" data-a="askok">${ok || 'OK'}</div>`);
+  window._askcb = cb;
+  setTimeout(() => { const i = $('#askin'); if (i) { i.focus(); i.select(); } }, 60);
+}
+
+/* ================= Playlists ================= */
+const plName = id => (S.pls.find(p => p.id === id) || {}).name;
+function addToPlaylistSheet(item) {
+  let h = `<button class="row" data-a="newpl" data-item='${JSON.stringify(item)}'><div class="cov" style="width:46px;height:46px;background:var(--s3);font-size:26px">${I.plus}</div><div class="t"><b>Nouvelle playlist</b></div></button>`;
+  S.pls.forEach(p => { h += `<button class="row" data-a="addpl" data-id="${p.id}" data-item='${JSON.stringify(item)}'>${plcov(p, 46)}<div class="t"><b>${esc(p.name)}</b><span>${p.items.length} élément${p.items.length > 1 ? 's' : ''}</span></div></button>`; });
+  openSheet('Ajouter à une playlist', h);
+}
+function addItem(id, item) {
+  const p = S.pls.find(x => x.id === id); if (!p) return;
+  p.items.push(item); save(); closeSheet(); toast('Ajouté à « ' + p.name + ' »');
+  if (cur().r === 'pl' && cur().id === id) render();
+}
+const itemLabel = it => it.f === it.t ? `${SU[it.s-1][2]} · verset ${it.f}` : (it.f === 1 && it.t === cnt(it.s) ? `${SU[it.s-1][2]} (entière)` : `${SU[it.s-1][2]} · versets ${it.f}–${it.t}`);
+
+/* ================= Écrans ================= */
+function sRow(n, extra) {
+  const s = SU[n-1], isCur = P.i >= 0 && P.q[P.i] && P.q[P.i][0] === n && P.playing;
+  const d = (S.dl[recNow().f] || []).includes(n);
+  return `<button class="row${isCur ? ' cur' : ''}" data-a="osurah" data-s="${n}">${cov(n, 46)}<div class="t"><b>${n}. ${esc(s[2])}</b><span>${esc(s[3])} · ${s[4]} versets · ${s[5] === 'M' ? 'Mecquoise' : 'Médinoise'}${d ? ' · ⬇' : ''}${extra ? ' · ' + extra : ''}${bmSurah(n) ? ' · 🔖 verset ' + bmSurah(n).a : ''}</span></div><div class="ra">${s[1]}</div></button>`;
+}
+
+/* ===== Lumière du jour : sourate / verset mis en avant ===== */
+function hijri(d) {
+  try {
+    const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric', year:'numeric'}).formatToParts(d);
+    const g = t => parseInt(p.find(x => x.type === t).value, 10);
+    return {d:g('day'), m:g('month')};
+  } catch(e) { return null; }
+}
+const ROT = [
+  [2,255,255,'Ayat al-Kursi, le verset de la protection, que l’on lit matin et soir.'],
+  [2,285,286,'Les deux derniers versets d’Al-Baqara : ils suffisent à celui qui les lit la nuit (hadith authentique).'],
+  [94,1,8,'Pour apaiser le cœur : « avec la difficulté vient la facilité ».'],
+  [93,1,11,'Pour se réconforter : Allah ne t’a ni abandonné ni détesté.'],
+  [39,53,53,'Le verset de l’espoir : ne désespérez pas de la miséricorde d’Allah.'],
+  [13,28,28,'« C’est par l’évocation d’Allah que les cœurs s’apaisent » : rappel pour le dhikr du jour.'],
+  [65,2,3,'Pour la confiance en Allah : Il ouvre une issue et pourvoit d’où l’on n’attend pas.'],
+  [67,1,30,'Al-Mulk, la sourate qui intercède, que l’on a l’habitude de lire avant de dormir.'],
+  [112,1,4,'Al-Ikhlas équivaut au tiers du Coran selon un hadith authentique.'],
+  [113,1,5,'Al-Falaq : protection du matin et du soir, avec An-Nas.'],
+  [2,152,152,'« Souvenez-vous de Moi, Je me souviendrai de vous » : un rappel pour penser à Allah aujourd’hui.'],
+  [3,139,139,'Pour se relever après une épreuve : ne faiblissez pas et ne vous affligez pas.'],
+  [20,25,28,'L’invocation de Moïse pour ouvrir le cœur et faciliter la tâche, belle avant une journée chargée.'],
+  [17,23,24,'Le respect et la bonté envers les parents.'],
+  [55,1,78,'Ar-Rahman : méditer les bienfaits d’Allah.'],
+  [49,10,13,'La fraternité entre croyants et l’égalité des hommes.']
+];
+/* Renvoie null les jours sans lecture particulière : la rubrique est alors masquée.
+   day = pourquoi ce jour, why = pourquoi ce passage, src = référence. */
+function daily(date) {
+  date = date || new Date();
+  const dow = date.getDay(), hr = date.getHours(), h = hijri(date);
+  const R = (s, f, t, tag, day, why, src, hij) => ({s, f, t, tag, day, why, src: src + (hij ? ' · Date selon le calendrier Oumm al-Qura, à ±1 jour près.' : '')});
+  if (h) {
+    if (h.m === 10 && h.d === 1) return R(87, 1, 19, 'Aïd al-Fitr', 'C’est le jour de la fête qui clôt le mois de Ramadan, avec sa prière de l’Aïd.', 'Le Prophète ﷺ récitait Al-A’la (puis Al-Ghashiya) à la prière de l’Aïd.', 'Sahih Muslim 878', true);
+    if (h.m === 12 && h.d === 10) return R(87, 1, 19, 'Aïd al-Adha', 'C’est le jour de la fête du sacrifice, avec sa prière de l’Aïd.', 'Le Prophète ﷺ récitait Al-A’la (puis Al-Ghashiya) à la prière de l’Aïd.', 'Sahih Muslim 878', true);
+    if (h.m === 12 && h.d === 9) return R(5, 3, 3, 'Jour d’Arafat', 'Nous sommes le 9 Dhul-Hijja : les pèlerins se tiennent à Arafat, et le jeûne est recommandé aux autres.', 'La parole « Aujourd’hui J’ai parachevé pour vous votre religion », dans ce verset, a été révélée ce jour-là à Arafat.', 'Sahih al-Bukhari 45', true);
+    if (h.m === 12 && h.d < 9) return R(89, 1, 5, 'Dix premiers jours de Dhul-Hijja', 'Les bonnes œuvres de ces dix jours sont les plus aimées d’Allah.', 'Al-Fajr s’ouvre par un serment « par les dix nuits », que de nombreux exégètes (dont Ibn Abbas) rapportent à ces jours.', 'Sahih al-Bukhari 969 · Tafsir Ibn Kathir', true);
+    if (h.m === 1 && h.d === 10) return R(26, 61, 68, 'Achoura', 'Nous sommes le 10 Muharram, un jour dont le jeûne est recommandé : Allah y a sauvé Moïse et son peuple de Pharaon.', 'Ces versets racontent ce sauvetage : la mer qui s’ouvre devant Moïse.', 'Sahih al-Bukhari 2004', true);
+    if (h.m === 9 && h.d >= 20 && hr >= 17 || h.m === 9 && h.d >= 21) return R(97, 1, 5, 'Les 10 dernières nuits de Ramadan', 'La Nuit du Destin (Laylat al-Qadr) se cherche pendant les dix dernières nuits du mois.', 'La sourate Al-Qadr décrit cette nuit, « meilleure que mille mois ».', 'Sahih al-Bukhari 2017', true);
+  }
+  const kahf = 'Al-Kahf est la sourate recommandée pour ce moment : celui qui la lit le vendredi reçoit une lumière jusqu’au vendredi suivant.';
+  const kahfSrc = 'Rapporté par Al-Hakim et Al-Bayhaqi, authentifié par Al-Albani';
+  if (dow === 5) return R(18, 1, 110, 'Vendredi', 'Le vendredi est le meilleur jour de la semaine.', kahf, kahfSrc);
+  if (dow === 4 && hr >= 18) return R(18, 1, 110, 'Jeudi soir', 'En islam la nuit précède le jour : la nuit du vendredi commence au coucher du soleil ce jeudi.', kahf, kahfSrc);
+  if (h && h.m === 9) return R(2, 183, 185, 'Ramadan', 'Nous sommes dans le mois du jeûne.', 'Ces versets prescrivent le jeûne et rappellent que le Coran a été révélé pendant Ramadan.', 'Coran 2:183-185', true);
+  return null;
+}
+const dRef = d => d.f === 1 && d.t === cnt(d.s) ? SU[d.s-1][2] + ' (entière)' : d.f === d.t ? `${SU[d.s-1][2]} ${d.s}:${d.f}` : `${SU[d.s-1][2]} ${d.s}:${d.f}–${d.t}`;
+function vDaily() {
+  const d = daily();
+  if (!d) { NAV = [{r:'home'}]; return vHome(); }
+  let h = `<div style="padding:6px 8px;display:flex"><button class="ic" data-a="pop">${I.back}</button></div><div class="hero">${cov(d.s, 190)}<div class="dtag">${esc(d.tag)}</div><h1>${esc(dRef(d))}</h1><div class="sub">${esc(SU[d.s-1][3])}</div></div>`;
+  h += `<div class="why"><b>Pourquoi ce jour ?</b><br>${esc(d.day)}<br><br><b>Pourquoi ce passage ?</b><br>${esc(d.why)}<br><br><span class="sub">${esc(d.src)}</span></div>`;
+  h += `<div class="acts"><button class="btn g" data-a="dopen" style="margin:0 0 0 16px;width:auto;flex:none;white-space:nowrap;padding:11px 18px">Ouvrir la sourate</button><div class="sp"></div><button class="big" data-a="dplay">${I.play}</button></div>`;
+  if (d.t - d.f <= 8) for (let a = d.f; a <= d.t; a++) h += vRow(d.s, a);
+  return h;
+}
+/* ===== Onglet Hasard : passage choisi (ROT) ou verset pris dans tout le Coran ===== */
+let RND = null;
+function draw() {
+  const prev = RND ? RND.s + ':' + RND.f : '';
+  do {
+    if (S.hz === 'all') {
+      let k = Math.floor(Math.random() * 6236), s = 1;
+      while (k >= cnt(s)) { k -= cnt(s); s++; }
+      RND = {s, f: k + 1, t: k + 1, why: ''};
+    } else { const r = ROT[Math.floor(Math.random() * ROT.length)]; RND = {s: r[0], f: r[1], t: r[2], why: r[3]}; }
+  } while (RND.s + ':' + RND.f === prev);
+}
+function vRand() {
+  if (!RND) draw();
+  const d = RND;
+  let h = `<h1>Au hasard</h1><div class="chips">${[['pick','Passages choisis'],['all','Tout le Coran']].map(([k, l]) => `<button class="chip${(S.hz || 'pick') === k ? ' on' : ''}" data-a="hzmode" data-k="${k}">${l}</button>`).join('')}</div>`;
+  h += `<div class="hero">${cov(d.s, 130)}<h1>${esc(dRef(d))}</h1><div class="sub">${esc(SU[d.s-1][3])}</div></div>`;
+  if (d.why) h += `<div class="why">${esc(d.why)}</div>`;
+  h += `<div class="acts"><button class="btn" data-a="hznext" style="margin:0 0 0 16px;width:auto;flex:none;white-space:nowrap;padding:11px 18px">Un autre</button><button class="btn g" data-a="hzopen" style="margin:0 0 0 8px;width:auto;flex:none;white-space:nowrap;padding:11px 14px">Voir la sourate</button><div class="sp"></div><button class="big" data-a="hzplay">${I.play}</button></div>`;
+  if (d.t - d.f <= 8) for (let a = d.f; a <= d.t; a++) h += vRow(d.s, a);
+  return h;
+}
+function vHome() {
+  const hr = new Date().getHours(), hi = hr < 5 ? 'Bonne nuit' : hr < 12 ? 'Bonjour' : hr < 18 ? 'Bon après-midi' : 'Bonsoir';
+  let h = `<div style="display:flex;align-items:center"><h1 style="flex:1">${hi}</h1><button class="ic" data-a="settings" style="margin-right:8px">${I.gear}</button></div>`;
+  const tiles = [`<button class="tile" data-a="ofav">${favcov(56)}Versets favoris</button>`];
+  S.pls.slice(0, 2).forEach(p => tiles.push(`<button class="tile" data-a="opl" data-id="${p.id}">${plcov(p, 56)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span></button>`));
+  S.recent.slice(0, 6 - tiles.length).forEach(n => tiles.push(`<button class="tile" data-a="osurah" data-s="${n}">${cov(n, 56)}${esc(SU[n-1][2])}</button>`));
+  h += `<div class="tiles">${tiles.join('')}</div>`;
+  const dd = daily();
+  if (dd) h += `<h2>Lumière du jour</h2><button class="daily" data-a="odaily">${cov(dd.s, 84)}<div class="t"><span class="dtag">${esc(dd.tag)}</span><b>${esc(dRef(dd))}</b><span class="dw">${esc(dd.day + ' ' + dd.why)}</span></div></button>`;
+  if (S.last && S.last.src) {
+    const l = S.last, q = buildQ(l.src), it = q[l.i];
+    if (it) h += `<h2>Reprendre</h2><button class="row" data-a="resume">${cov(it[0], 56)}<div class="t"><b>${esc(l.title || SU[it[0]-1][2])}</b><span>${SU[it[0]-1][2]} · verset ${it[1] || 'Bismillah'}</span></div><div class="ic" style="background:var(--ac);color:var(--on)">${I.play}</div></button>`;
+  }
+  h += `<h2>Sourates populaires</h2><div class="hs">${[...new Set(POP)].map(n => `<button class="card" data-a="osurah" data-s="${n}">${cov(n, 140)}<b>${SU[n-1][2]}</b><span>${SU[n-1][3]}</span></button>`).join('')}</div>`;
+  h += `<h2>Courtes sourates à mémoriser</h2><div class="hs">${[112,113,114,108,103,110,111,109,107,105,106,102,101,99].map(n => `<button class="card" data-a="osurah" data-s="${n}">${cov(n, 140)}<b>${SU[n-1][2]}</b><span>${SU[n-1][4]} versets</span></button>`).join('')}</div>`;
+  h += `<h2>Écouter par Juz’</h2><div class="chips" style="flex-wrap:wrap;overflow:visible">${JUZ.map((_, i) => `<button class="chip" data-a="ojuz" data-j="${i+1}">Juz’ ${i+1}</button>`).join('')}</div>`;
+  return h;
+}
+/* ordre de révélation (liste de l'édition du Caire) */
+const REV = [96,68,73,74,1,111,81,87,92,89,93,94,103,100,108,102,107,109,105,113,114,112,53,80,97,91,85,95,106,101,75,104,77,50,90,86,54,38,7,72,36,25,35,19,20,56,26,27,28,17,10,11,12,15,6,37,31,34,39,40,41,42,43,44,45,46,51,88,18,16,71,14,21,23,32,52,67,69,70,78,79,82,84,30,29,83,2,8,3,33,60,4,99,57,47,13,55,76,65,98,59,24,22,63,58,49,66,64,61,62,48,5,9,110];
+const SLEN = SU.map((_, i) => Q.a[i].join('').length);
+const SLT = SLEN.reduce((a, b) => a + b, 0);
+const pagesTxt = n => { const p = SLEN[n-1] / SLT * 604; return p < 1 ? 'moins d’1 page' : '≈ ' + Math.round(p) + (Math.round(p) > 1 ? ' pages' : ' page'); };
+/* [clé, libellé, valeur de tri, sens normal, sens inversé] */
+const SORTS = [
+  ['num','Mushaf', n => n, '1 → 114', '114 → 1'],
+  ['size','Taille', n => SLEN[n-1], 'courtes d’abord', 'longues d’abord'],
+  ['vers','Versets', n => cnt(n), 'moins de versets d’abord', 'plus de versets d’abord'],
+  ['rev','Révélation', n => REV.indexOf(n), 'de la première à la dernière révélée', 'de la dernière à la première révélée']
+];
+function vSurahs() {
+  let h = `<h1>Sourates</h1><div class="chips">`;
+  const f = cur().f || 'all';
+  [['all','Toutes'],['M','Mecquoises'],['D','Médinoises'],['dl','Téléchargées']].forEach(([k, l]) => h += `<button class="chip${f === k ? ' on' : ''}" data-a="sfilter" data-f="${k}">${l}</button>`);
+  h += `</div>`;
+  const so = SORTS.find(x => x[0] === S.sort) || SORTS[0];
+  h += `<div class="chips"><span class="sub" style="align-self:center">Trier :</span>${SORTS.map(x => `<button class="chip${x === so ? ' on' : ''}" data-a="ssort" data-k="${x[0]}">${x[1]}${x === so ? (S.sortRev ? ' ↓' : ' ↑') : ''}</button>`).join('')}</div>`;
+  h += `<div class="sub" style="padding:0 16px 6px">${so[S.sortRev ? 4 : 3]} · retouche le tri pour l’inverser</div>`;
+  const bl = bmLastV();
+  if (bl) h += `<button class="row" data-a="bmgo" data-s="${bl.s}" data-v="${bl.a}" style="background:var(--s2);border-radius:8px;margin:4px 0 8px;width:calc(100% - 32px);margin-left:16px;padding:10px 12px"><div class="ic" style="background:var(--ac);color:var(--on)">${I.play}</div><div class="t"><b>Reprendre</b><span>${esc(SU[bl.s-1][2])} · verset ${bl.a} (signet)</span></div></button>`;
+  const dl = S.dl[recNow().f] || [];
+  const list = SU.map((_, i) => i + 1).sort((a, b) => (so[2](a) - so[2](b) || a - b) * (S.sortRev ? -1 : 1));
+  for (const n of list) { const s = SU[n-1]; if (f === 'M' && s[5] !== 'M') continue; if (f === 'D' && s[5] !== 'D') continue; if (f === 'dl' && !dl.includes(n)) continue; h += sRow(n, so[0] === 'size' ? pagesTxt(n) : so[0] === 'rev' ? (REV.indexOf(n) ? (REV.indexOf(n) + 1) + 'ᵉ' : '1ʳᵉ') + ' révélée' : ''); }
+  if (f === 'dl' && !dl.length) h += `<div class="empty">Aucune sourate téléchargée pour ce récitateur.<br>Ouvre une sourate et touche ⬇ pour l’écouter hors-ligne.</div>`;
+  return h;
+}
+let SQ = '';
+function vSearch() {
+  return `<h1>Rechercher</h1><div class="sb">${I.search}<input id="q" type="search" placeholder="Sourate, mot, 2:255…" value="${esc(SQ)}" autocomplete="off"></div><div id="res"></div>`;
+}
+function doSearch() {
+  const q = SQ.trim(), out = $('#res'); if (!out) return;
+  if (q.length < 2) { out.innerHTML = `<div class="empty">Tape le nom d’une sourate (« Kahf »), un numéro (« 18 » ou « 2:255 »), ou un mot d’un verset.</div>`; return; }
+  const nq = norm(q); let h = '';
+  const m = q.match(/^(\d{1,3})\s*[:.\-/ ]\s*(\d{1,3})$/);
+  if (m && +m[1] >= 1 && +m[1] <= 114 && +m[2] >= 1 && +m[2] <= cnt(+m[1])) { h += verseRow(+m[1], +m[2], ''); }
+  const ss = []; for (let n = 1; n <= 114; n++) { const s = SU[n-1]; if (String(n) === q || norm(s[1]).includes(nq) || norm(s[2]).replace(/[-' ]/g, '').includes(nq.replace(/[-' ]/g, '')) || norm(s[3]).includes(nq)) ss.push(n); }
+  if (ss.length) h += `<h2>Sourates</h2>` + ss.slice(0, 12).map(n => sRow(n)).join('');
+  if (nq.length >= 3) {
+    let vs = '', c = 0;
+    outer: for (let s = 1; s <= 114; s++) for (let a = 1; a <= cnt(s); a++) {
+      const f = Q.f[s-1][a-1], t = Q.t[s-1][a-1], r = Q.a[s-1][a-1];
+      let hit = norm(f).includes(nq) ? f : norm(t).includes(nq) ? t : norm(r).includes(nq) ? r : null;
+      if (hit) { vs += verseRow(s, a, hit === r ? '' : hit, nq); if (++c >= 40) break outer; }
+    }
+    if (vs) h += `<h2>Versets</h2>` + vs;
+  }
+  out.innerHTML = h || `<div class="empty">Aucun résultat pour « ${esc(q)} ».</div>`;
+}
+function verseRow(s, a, snip, nq) {
+  let sn = snip ? esc(snip) : esc(Q.f[s-1][a-1]);
+  if (snip && nq) { const i = norm(snip).indexOf(nq); if (i >= 0 && norm(snip).length === snip.length) sn = esc(snip.slice(0, i)) + '<mark>' + esc(snip.slice(i, i + nq.length)) + '</mark>' + esc(snip.slice(i + nq.length)); }
+  if (sn.length > 220) sn = sn.slice(0, 220) + '…';
+  return `<button class="row" data-a="vplay2" data-s="${s}" data-v="${a}">${cov(s, 46)}<div class="t"><b>${SU[s-1][2]} · ${s}:${a}</b><div class="snip">${sn}</div></div><div class="ic" style="color:var(--ac)">${I.play}</div></button>`;
+}
+function vLib() {
+  let h = `<div style="display:flex;align-items:center"><h1 style="flex:1">Bibliothèque</h1><button class="ic" data-a="mkpl" style="margin-right:8px">${I.plus}</button></div>`;
+  h += `<button class="row" data-a="ofav">${favcov(56)}<div class="t"><b>Versets favoris</b><span>Playlist · ${S.fav.length} verset${S.fav.length > 1 ? 's' : ''}</span></div></button>`;
+  S.pls.forEach(p => h += `<button class="row" data-a="opl" data-id="${p.id}">${plcov(p, 56)}<div class="t"><b>${esc(p.name)}</b><span>Playlist · ${p.items.length} élément${p.items.length > 1 ? 's' : ''}</span></div></button>`);
+  if (!S.pls.length) h += `<div class="empty">Crée ta première playlist avec le bouton ＋.<br>Tu pourras y ranger des sourates entières, des passages ou des versets, pour les écouter en boucle.</div>`;
+  return h;
+}
+function vSurah() {
+  const n = cur().s, s = SU[n-1], d = (S.dl[recNow().f] || []).includes(n);
+  let h = `<div style="padding:6px 8px;display:flex"><button class="ic" data-a="pop">${I.back}</button></div>`;
+  h += `<div class="hero">${cov(n, 190)}<h1>${esc(s[2])}</h1><div class="sub">${esc(s[3])} · ${s[4]} versets · ${s[5] === 'M' ? 'Mecquoise' : 'Médinoise'}</div></div>`;
+  h += `<div class="acts"><button class="ic" data-a="dlsurah" data-s="${n}" id="dlb">${dlIcon(n, d)}</button><button class="ic" data-a="addsurah" data-s="${n}">${I.plus}</button><button class="ic" data-a="range" data-s="${n}">${I.range}</button><button class="ic" data-a="vopts">${I.gear}</button><div class="sp"></div><button class="big" data-a="splay" data-s="${n}" id="bigp">${playingSurah(n) ? I.pause : I.play}</button></div>`;
+  const bn = bmSurah(n);
+  if (bn) h += `<button class="row" data-a="bmgo" data-s="${n}" data-v="${bn.a}" style="background:var(--s2);border-radius:8px;margin:6px 16px;width:calc(100% - 32px);padding:10px 12px"><div class="ic" style="background:var(--ac);color:var(--on)">${I.play}</div><div class="t"><b>Reprendre au verset ${bn.a}</b><span>Signet posé</span></div></button>`;
+  if (n !== 1 && n !== 9) h += `<button class="bism" data-a="bism" data-s="${n}" style="width:100%">${Q.a[0][0]}</button>`;
+  for (let a = 1; a <= s[4]; a++) h += vRow(n, a);
+  return h;
+}
+const playingSurah = n => P.playing && P.i >= 0 && P.q[P.i] && P.q[P.i][0] === n;
+function dlIcon(n, d) {
+  const x = DL[recNow().f + ':' + n];
+  if (x) return `<span style="font-size:11px;font-weight:700">${Math.round(x.done / x.total * 100)}%</span>`;
+  return d ? `<span style="color:var(--ac)">${I.check}</span>` : I.dl;
+}
+function vRow(s, a) {
+  const fav = S.fav.includes(s + ':' + a);
+  return `<div class="v" id="v${s}_${a}" data-s="${s}" data-v="${a}"><div class="vh"><span class="vn">${s}:${a}</span><div class="sp"></div><button class="ic bmb${hasBm(s, a) ? ' on' : ''}" data-a="vbm">${hasBm(s, a) ? I.bmf : I.bm}</button><button class="ic heart${fav ? ' on' : ''}" data-a="vfav">${fav ? I.heartf : I.heart}</button><button class="ic" data-a="vmenu">${I.more}</button></div><div class="ara" data-a="vplay">${Q.a[s-1][a-1]} <span class="end">﴿${ar(a)}﴾</span></div><div class="trn">${esc(Q.t[s-1][a-1])}</div><div class="frn">${esc(Q.f[s-1][a-1])}</div></div>`;
+}
+function vJuz() {
+  const j = cur().j, [s1, a1] = JUZ[j-1], [s2, a2] = j < 30 ? JUZ[j] : [115, 1];
+  let h = `<div style="padding:6px 8px;display:flex"><button class="ic" data-a="pop">${I.back}</button></div><div class="hero"><div class="cov" style="width:190px;height:190px;font-size:70px;background:linear-gradient(135deg,hsl(${j*12},50%,30%),hsl(${j*12+25},55%,13%))">${ar(j)}</div><h1>Juz’ ${j}</h1><div class="sub">de ${SU[s1-1][2]} ${a1} à ${j < 30 ? (a2 === 1 ? SU[s2-2][2] + ' ' + cnt(s2-1) : SU[s2-1][2] + ' ' + (a2-1)) : 'An-Nas 6'}</div></div>`;
+  h += `<div class="acts"><div class="sp"></div><button class="big" data-a="jplay" data-j="${j}">${I.play}</button></div>`;
+  for (let s = s1; s <= 114 && s <= s2; s++) h += sRow(s);
+  return h;
+}
+function vFav() {
+  let h = `<div style="padding:6px 8px;display:flex"><button class="ic" data-a="pop">${I.back}</button></div><div class="hero">${favcov(190)}<h1>Versets favoris</h1><div class="sub">${S.fav.length} verset${S.fav.length > 1 ? 's' : ''}</div></div>`;
+  h += `<div class="acts"><div class="sp"></div><button class="big" data-a="favplay">${I.play}</button></div>`;
+  if (!S.fav.length) h += `<div class="empty">Touche le ♥ d’un verset pour le retrouver ici.</div>`;
+  S.fav.forEach(k => { const [s, a] = k.split(':').map(Number); h += verseRow(s, a, ''); });
+  return h;
+}
+function vPl() {
+  const p = S.pls.find(x => x.id === cur().id); if (!p) { NAV.pop(); return vLib(); }
+  let h = `<div style="padding:6px 8px;display:flex"><button class="ic" data-a="pop">${I.back}</button></div><div class="hero">${plcov(p, 190)}<h1>${esc(p.name)}</h1><div class="sub">${p.items.length} élément${p.items.length > 1 ? 's' : ''}</div></div>`;
+  h += `<div class="acts"><button class="ic" data-a="renpl" data-id="${p.id}">${I.gear}</button><button class="ic" data-a="delpl" data-id="${p.id}">${I.trash}</button><div class="sp"></div><button class="big" data-a="plplay" data-id="${p.id}">${I.play}</button></div>`;
+  if (!p.items.length) h += `<div class="empty">Playlist vide.<br>Ouvre une sourate, puis ＋ pour l’ajouter entière, ou ⋮ sur un verset, ou ⟷ pour un passage.</div>`;
+  p.items.forEach((it, i) => h += `<div class="row"><button class="t" style="text-align:left;display:flex;gap:12px;align-items:center;flex:1;min-width:0" data-a="plplay" data-id="${p.id}" data-i="${i}">${cov(it.s, 46)}<div class="t"><b>${esc(itemLabel(it))}</b><span>${esc(SU[it.s-1][3])}</span></div></button><button class="ic" data-a="plup" data-id="${p.id}" data-i="${i}" style="font-size:20px">${I.up}</button><button class="ic" data-a="pldel" data-id="${p.id}" data-i="${i}" style="font-size:20px">${I.trash}</button></div>`);
+  return h;
+}
+/* ================= Lecture : pages du Mushaf, signets, objectif ================= */
+const RD = {fs:false, hl:null, fk:''};
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2);
+const rdCss = () => S.rm === 'sepia' ? '--rbg:#f3e9d2;--rtx:#3b2f1e;--rgd:#9a6b1f;--rcur:#e6d3a0' : S.rm === 'paper' ? '--rbg:#fbfaf5;--rtx:#1b1b1b;--rgd:#8a6d1f;--rcur:#efe3b8' : '--rbg:var(--s1);--rtx:var(--cream);--rgd:var(--gold);--rcur:var(--curbg)';
+const banner = s => `<div class="sbn">سُورَةُ ${SU[s-1][1]}<small>${esc(SU[s-1][2])} · ${esc(SU[s-1][3])}</small></div>`;
+function khStats() {
+  const k = S.kh; if (!k) return null;
+  const n = (k.done.match(/1/g) || []).length, idx = Math.floor((Date.now() - k.start) / 864e5) + 1, d = Math.max(1, Math.min(k.days, idx));
+  const target = Math.min(604, Math.ceil(604 * d / k.days)), per = Math.ceil(604 / k.days), today = k.log[dstr(new Date())] || 0;
+  let st = 0, dd = new Date(); if (!(k.log[dstr(dd)] > 0)) dd.setDate(dd.getDate() - 1);
+  while (k.log[dstr(dd)] > 0) { st++; dd.setDate(dd.getDate() - 1); }
+  return {n, d, target, per, today, st, diff: n - target, next: k.done.indexOf('0') + 1, left: Math.max(0, k.days - idx + 1)};
+}
+function markRead(p) {
+  const k = S.kh; if (!k || k.done[p-1] === '1') return;
+  k.done = k.done.slice(0, p - 1) + '1' + k.done.slice(p); const d = dstr(new Date()); k.log[d] = (k.log[d] || 0) + 1; save();
+  if (!k.done.includes('0')) toast('Khatma terminée, qu’Allah l’accepte !');
+}
+function turn(d, noMark) {
+  const c = cur(), p = c.p, np = Math.max(1, Math.min(604, p + d)); if (np === p) return;
+  if (d > 0 && !noMark) markRead(p);
+  c.p = np; RD.hl = null; render(); $('#view').scrollTop = 0;
+}
+function openPage(p, hl) {
+  RD.hl = hl || null; p = Math.max(1, Math.min(604, p));
+  if (!inLec()) { cur().sc = $('#view').scrollTop; SAVED.ec = NAV; NAV = [{r:'lect'}]; }
+  if (cur().r === 'page') { cur().p = p; render(); $('#view').scrollTop = 0; } else go('page', {p});
+  if (hl) setTimeout(() => { const all = verseEls(hl[0], hl[1]); if (!all.length) return; all.forEach(e => e.classList.add('hl')); if (S.rview !== 'mushaf') all[0].scrollIntoView({block:'center'}); setTimeout(() => all.forEach(e => e.classList.remove('hl')), 4000); }, 60);
+}
+/* ---- Mushaf : image de la page d'origine, avec une zone tactile par verset et par ligne ---- */
+const darkPage = () => S.rm === 'theme' && !(THEMES[S.theme] || THEMES.nuit).light;
+const imgUrl = p => AN && !AN.web ? 'mq_page' + pad(p) + '.png' : window.WEB ? 'https://files.quran.app/hafs/madani/width_1024/page' + pad(p) + '.png' : '../pages/page' + pad(p) + '.png';
+function vMushaf(p) {
+  const pc = (v, t) => (v / t * 100).toFixed(2) + '%';
+  return `<div class="mql" data-p="${p}"><div class="mqimg${darkPage() ? ' dk' : ''}"><img src="${imgUrl(p)}" alt="Page ${p}">` +
+    PB.p[p-1].map(([s, a, x1, y1, x2, y2]) => `<span class="ay k${s}_${a}${hasBm(s, a) ? ' bk' : ''}" data-a="ay" data-s="${s}" data-v="${a}" style="left:${pc(x1, PB.w)};top:${pc(y1, PB.h)};width:${pc(x2 - x1, PB.w)};height:${pc(y2 - y1, PB.h)}"></span>`).join('') + '</div></div>';
+}
+/* deux tailles fixes : 'full' = page entière avec ses marges ; 'large' = marges vides rognées */
+function fitMushaf() {
+  const box = $('.mql'); if (!box) return;
+  const p = +box.dataset.p, e = box.firstElementChild;
+  const [x1, y1, x2, y2] = S.zm === 'large' ? PC[p-1] : [0, 0, PB.w, PB.h];
+  const k = Math.min(box.clientWidth / (x2 - x1), box.clientHeight / (y2 - y1));
+  e.style.width = PB.w * k + 'px'; e.style.height = PB.h * k + 'px';
+  e.style.transform = `translate(${(PB.w - x1 - x2) / 2 * k}px,${(PB.h - y1 - y2) / 2 * k}px)`;
+  box.classList.add('ok');
+  [p - 1, p + 1].forEach(n => { if (n >= 1 && n <= 604) new Image().src = imgUrl(n); });
+}
+window.addEventListener('resize', () => fitMushaf());
+const playIc = () => P.playing ? I.pause : I.play;
+function vPage() {
+  const c = cur(), p = c.p = Math.max(1, Math.min(604, c.p || S.rp || 1));
+  S.rp = p; save();
+  const vs = pageVerses(p), names = [...new Set(vs.map(x => x[0]))].map(s => SU[s-1][2]).join(' · '), pb = S.bms.find(b => b.k === 'p' && b.p === p);
+  let h = `<div class="rhead"><button class="ic" data-a="pop">${I.back}</button><div class="c"><b>Page ${p} · Juz’ ${juzOfPage(p)}</b><span>${esc(names)} · Hizb ${Math.ceil(hizbOfPage(p) / 4)}</span></div><button class="ic bmb${pb ? ' on' : ''}" data-a="pbm">${pb ? I.bmf : I.bm}</button>${S.rview === 'mushaf' ? `<button class="ic zmb${S.zm === 'large' ? ' on' : ''}" data-a="zmode" aria-label="Taille de la page">${I.full}</button>` : ''}<button class="ic" data-a="rview">${S.rview === 'ayah' ? I.read : I.list}</button><button class="ic" data-a="rset">${I.gear}</button></div>`;
+  if (S.rview === 'mushaf') {
+    return `<div class="mqw" style="${rdCss()}">${h}<div class="mqp${S.zm === 'large' ? ' large' : ''}" style="filter:brightness(${S.rbr}%)"><div class="mqz">${vMushaf(p)}</div></div>
+    <div class="mqbar" style="filter:brightness(${S.rbr}%)"><div class="l"><button class="pgplay" data-a="ppage">${playIc()}</button><button class="ic mqx" data-a="openfull" aria-label="Lecteur">${I.up}</button></div><div class="num" data-a="rdfs">${p}</div>${S.kh ? `<button class="kh${S.kh.done[p-1] === '1' ? ' on' : ''}" data-a="pread">${S.kh.done[p-1] === '1' ? '✓ Lue' : 'Lue ?'}</button>` : '<span></span>'}</div></div>`;
+  }
+  if (S.rview === 'page') {
+    h += `<div class="rpage" style="${rdCss()};filter:brightness(${S.rbr}%)"><div class="mp" style="font-size:${S.rfs}px">`;
+    vs.forEach(([s, a]) => {
+      if (a === 1) { h += banner(s); if (s !== 1 && s !== 9) h += `<div class="rbism">${Q.a[0][0]}</div>`; }
+      h += `<span class="ay${hasBm(s, a) ? ' bk' : ''}" id="a${s}_${a}" data-a="ay" data-s="${s}" data-v="${a}">${Q.a[s-1][a-1]} <span class="end">﴿${ar(a)}﴾</span></span> `;
+    });
+    h += `</div>`;
+    if (S.rtr) h += vs.map(([s, a]) => `<div class="rtrn"><b>${s}:${a}</b>${esc(Q.f[s-1][a-1])}</div>`).join('');
+    h += `</div>`;
+  } else {
+    vs.forEach(([s, a]) => { if (a === 1) h += `<div style="padding:0 16px">${banner(s)}</div>` + (s !== 1 && s !== 9 ? `<div class="bism" style="font-size:26px">${Q.a[0][0]}</div>` : ''); h += vRow(s, a); });
+  }
+  h += `<div class="rnav"><button class="btn g" data-a="pnext"${p >= 604 ? ' disabled style="opacity:.4"' : ''}>← Suivante</button><button class="big pgplay" data-a="ppage">${playIc()}</button><button class="btn g" data-a="pprev"${p <= 1 ? ' disabled style="opacity:.4"' : ''}>Précédente →</button></div>`;
+  if (S.kh) h += `<div class="rnav"><button class="btn${S.kh.done[p-1] === '1' ? ' g' : ''}" data-a="pread">${S.kh.done[p-1] === '1' ? '✓ Page lue (retirer)' : 'Marquer la page comme lue'}</button></div>`;
+  h += `<div class="rrange"><input type="range" id="prange" min="1" max="604" value="${p}"><div><span>604</span><span id="prv">Page ${p}</span><span>1</span></div></div>`;
+  return h;
+}
+/* dernier verset écouté : celui du lecteur, sinon celui gardé en mémoire */
+function heardAt() {
+  if (P.i >= 0 && P.q[P.i]) return [P.q[P.i][0], P.q[P.i][1] || 1];
+  if (S.heard) return S.heard;
+  const l = S.last; if (!l || !l.src) return null;
+  const it = buildQ(l.src)[l.i]; return it ? [it[0], it[1] || 1] : null;
+}
+function vLect() {
+  const p = S.rp || 1, [s0] = Q.pg[p-1], k = khStats();
+  let h = `<div style="display:flex;align-items:center"><h1 style="flex:1">Lecture</h1><button class="ic" data-a="rset" style="margin-right:8px">${I.gear}</button></div>`;
+  const hd = heardAt();
+  if (hd) h += `<button class="daily" data-a="toread">${cov(hd[0], 84)}<div class="t"><span class="dtag">Là où tu as arrêté l’écoute</span><b>${esc(SU[hd[0]-1][2])} · verset ${hd[1]}</b><span class="dw">Lire à partir de la page ${pageOf(hd[0], hd[1])}</span></div></button>`;
+  h += `<button class="daily" data-a="popage" data-p="${p}">${cov(s0, 84)}<div class="t"><span class="dtag">Reprendre la lecture</span><b>Page ${p} · ${esc(SU[s0-1][2])}</b><span class="dw">Juz’ ${juzOfPage(p)} · Hizb ${Math.ceil(hizbOfPage(p) / 4)}</span></div></button>`;
+  h += `<h2>Objectif de lecture</h2>`;
+  if (!k) h += `<div class="kcard"><b>Finir le Coran en quelques jours</b><div class="sub" style="margin-top:4px">Choisis une durée : Sakina calcule les pages du jour, suit ta progression et ta série de jours.</div><div class="btn" style="margin:12px 0 0" data-a="khset">Commencer une khatma</div></div>`;
+  else {
+    const fin = k.n >= 604;
+    h += `<div class="kcard"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>${fin ? 'Khatma terminée 🎉' : 'Khatma en ' + S.kh.days + ' jours'}</b><span class="sub">${k.n} / 604 pages</span></div><div class="kb"><i style="width:${k.n / 604 * 100}%"></i></div>
+    <div class="kr"><span>${Math.round(k.n / 604 * 100)} %</span><span>${fin ? '' : k.left + ' jour' + (k.left > 1 ? 's' : '') + ' restant' + (k.left > 1 ? 's' : '')}</span></div>
+    <div class="kn"><div><b>${k.today}/${k.per}</b>aujourd’hui</div><div><b>${k.diff >= 0 ? '+' + k.diff : k.diff}</b>${k.diff >= 0 ? 'en avance' : 'de retard'} (pages)</div><div><b>${k.st}</b>jour${k.st > 1 ? 's' : ''} d’affilée</div></div>
+    ${fin ? '' : `<div class="btn" style="margin:12px 0 0" data-a="popage" data-p="${k.next}">Continuer · page ${k.next}</div>`}<button class="btn g" style="margin:8px 0 0;display:block;width:100%" data-a="khset">Modifier / arrêter</button></div>`;
+  }
+  return h;
+}
+function vLbm() {
+  let h = `<h1>Signets</h1>`;
+  const bl = S.bms.slice().sort((a, b) => b.t - a.t);
+  if (!bl.length) h += `<div class="empty">Touche un verset de la page puis « Poser un signet », ou le signet en haut de la page.</div>`;
+  bl.forEach(b => {
+    const pg = b.k === 'p' ? b.p : pageOf(b.s, b.a), when = new Date(b.t).toLocaleDateString('fr-FR', {day:'numeric', month:'short'});
+    h += `<div class="row"><button class="t" style="text-align:left;display:flex;gap:12px;align-items:center;flex:1;min-width:0" data-a="bmopen" data-id="${b.id}">${cov(b.k === 'p' ? Q.pg[pg-1][0] : b.s, 46)}<div class="t"><b>${b.k === 'p' ? 'Page ' + pg : esc(SU[b.s-1][2]) + ' · verset ' + b.a}</b><span>${b.k === 'p' ? esc(SU[Q.pg[pg-1][0]-1][2]) + ' · ' : 'Page ' + pg + ' · '}${when}</span></div></button><button class="ic" data-a="bmdel" data-id="${b.id}" style="font-size:20px">${I.trash}</button></div>`;
+  });
+  return h;
+}
+function vLidx() {
+  let h = `<h1>Index</h1>`;
+  h += `<h2>Par Juz’</h2><div class="chips" style="flex-wrap:wrap;overflow:visible">${JUZ.map((j, i) => `<button class="chip" data-a="popage" data-p="${pageOf(j[0], j[1])}">Juz’ ${i+1}</button>`).join('')}</div>`;
+  h += `<h2>Par sourate</h2>` + SU.map(s => `<button class="row" data-a="popage" data-p="${pageOf(s[0], 1)}">${cov(s[0], 40)}<div class="t"><b>${s[0]}. ${esc(s[2])}</b><span>Page ${pageOf(s[0], 1)} · ${s[4]} versets</span></div><div class="ra">${s[1]}</div></button>`).join('');
+  return h;
+}
+function followAudio(scroll) {
+  const it = P.i >= 0 ? P.q[P.i] : null; if (!it || cur().r !== 'page') return;
+  const key = it[0] + ':' + it[1]; if (RD.fk === key) return; RD.fk = key;
+  const pg = pageOf(it[0], it[1] || 1);
+  if (pg !== cur().p && P.playing) { if (pg === cur().p + 1) markRead(cur().p); cur().p = pg; render(); $('#view').scrollTop = 0; }
+}
+function render() {
+  const c = cur(), v = $('#view');
+  let h = '';
+  switch (c.r) {
+    case 'home': h = vHome(); break; case 'surahs': h = vSurahs(); break; case 'search': h = vSearch(); break;
+    case 'lib': h = vLib(); break; case 'surah': h = vSurah(); break; case 'juz': h = vJuz(); break;
+    case 'daily': h = vDaily(); break; case 'rand': h = vRand(); break;
+    case 'fav': h = vFav(); break; case 'pl': h = vPl(); break;
+    case 'lect': h = vLect(); break; case 'lidx': h = vLidx(); break; case 'lbm': h = vLbm(); break; case 'page': h = vPage(); break;
+  }
+  v.innerHTML = h;
+  document.body.classList.toggle('mqmode', c.r === 'page' && S.rview === 'mushaf');
+  if (c.r === 'page' && S.rview === 'mushaf') { v.scrollTop = 0; fitMushaf(); }
+  document.body.classList.toggle('rdfs', !!RD.fs && c.r === 'page');
+  const pr = $('#prange'); if (pr) { pr.oninput = () => { $('#prv').textContent = 'Page ' + pr.value; }; pr.onchange = () => openPage(+pr.value); }
+  const lec = inLec(), tabs = lec ? [['lect','Accueil','home'],['lidx','Index','list'],['lbm','Signets','bm'],['','Aller à','search']] : [['home','Accueil','home'],['surahs','Sourates','book'],['search','Recherche','search'],['rand','Hasard','dice'],['lib','Bibliothèque','lib']];
+  $('#nav').innerHTML = tabs.map(([r, l, ic]) => `<button data-a="${r ? 'tab' : 'goto'}" data-r="${r}" class="${r === NAV[0].r ? 'on' : ''}">${I[ic]}${l}</button>`).join('');
+  $('#seg').innerHTML = [['ec','Écoute','play'],['le','Lecture','read']].map(([k, l, ic]) => `<button data-a="side" data-k="${k}" class="${(k === 'le') === lec ? 'on' : ''}">${I[ic]}${l}</button>`).join('');
+  document.body.classList.toggle('lec', lec);
+  document.body.classList.toggle('pg', c.r === 'page');
+  document.body.classList.toggle('notr', !S.tr); document.body.classList.toggle('nofr', !S.fr);
+  document.documentElement.style.setProperty('--fs', S.fs + 'px');
+  if (c.r === 'search') { const q = $('#q'); q.oninput = () => { SQ = q.value; doSearch(); }; doSearch(); }
+  markCur();
+}
+const verseEls = (s, a) => [...document.querySelectorAll(`[id="v${s}_${a}"],[id="a${s}_${a}"],.k${s}_${a}`)];
+function markCur() {
+  document.querySelectorAll('.v.cur,.ay.cur').forEach(e => e.classList.remove('cur'));
+  if (P.i < 0 || !P.q[P.i]) return;
+  const [s, a] = P.q[P.i], all = verseEls(s, a || 1);
+  if (a) all.forEach(e => e.classList.add('cur'));
+  return all[0];
+}
+
+/* ================= UI lecteur ================= */
+let lastShown = -1, lastQ = null;
+function ui(scroll) {
+  const it = P.i >= 0 ? P.q[P.i] : null;
+  document.body.classList.toggle('nomini', !it);
+  if (it) {
+    const [s, a] = it, rc = recNow();
+    $('#mini').innerHTML = `${cov(s, 44)}<div class="mt" data-a="openfull"><b>${SU[s-1][2]} · ${a ? 'verset ' + a : 'Bismillah'}</b><span>${rc.n}</span></div><div class="mar" data-a="openfull">${txt('a', s, a)}</div><button class="ic toread" data-a="toread" aria-label="Lire">${I.read}</button><button class="ic" data-a="toggle">${P.playing ? I.pause : I.play}</button><div class="bar"><i style="width:${au.duration ? au.currentTime / au.duration * 100 : 0}%"></i></div>`;
+    fullUI(s, a);
+    followAudio();
+    const e = markCur();
+    if (scroll && e && cur().r === 'page' && S.rview !== 'mushaf') { const v = $('#view'), r = e.getBoundingClientRect(), vr = v.getBoundingClientRect(); if (r.top < vr.top + 60 || r.bottom > vr.bottom - 110) v.scrollTop += r.top - vr.top - vr.height * .3; }
+    if (scroll && e && cur().r === 'surah') { const v = $('#view'), r = e.getBoundingClientRect(), vr = v.getBoundingClientRect(); v.scrollTop += r.top - vr.top - vr.height * .25; }
+    document.querySelectorAll('.pgplay').forEach(e => { e.innerHTML = playIc(); });
+    const bp = $('#bigp'); if (bp) bp.innerHTML = playingSurah(cur().s) ? I.pause : I.play;
+    if (AN && AN.media) { try { AN.media(SU[s-1][2] + ' · ' + (a ? 'verset ' + a : 'Bismillah'), rc.n, P.playing); } catch(e) {} }
+  } else if (AN && AN.media) { try { AN.media('', '', false); } catch(e) {} }
+}
+function fullUI(s, a) {
+  const rc = recNow(), rp = P.rep === 0 ? '∞' : '×' + P.rep, gp = S.gap === 'dur' ? 'silence = durée' : S.gap ? S.gap + ' s' : '0 s';
+  $('#full').innerHTML = `<div class="top"><button class="ic" data-a="closefull">${I.down}</button><div class="c"><span>${esc(P.title ? 'LECTURE · ' + P.title.toUpperCase() : 'LECTURE')}</span><b>${SU[s-1][2]}</b></div><button class="ic" data-a="vopts">${I.gear}</button></div>
+  <div id="fbody"><div class="bn">${SU[s-1][1]} · ${a ? 'Verset ' + a + ' / ' + cnt(s) : 'Bismillah'}</div><div class="ara">${txt('a', s, a)}${a ? ` <span class="end">﴿${ar(a)}﴾</span>` : ''}</div><div class="trn">${esc(txt('t', s, a))}</div><div class="frn">${esc(txt('f', s, a))}</div></div>
+  <div class="seek"><input type="range" id="fseek" min="0" max="1000" value="0"><div><span id="ft0">0:00</span><span id="ft1">0:00</span></div></div>
+  <div class="ctl"><button class="ic s heart${S.fav.includes(s + ':' + a) ? ' on' : ''}" data-a="ffav">${S.fav.includes(s + ':' + a) ? I.heartf : I.heart}</button><button class="ic" data-a="prev">${I.prev}</button><button class="ic s" data-a="back5">${I.back5}</button><button class="big" data-a="toggle">${P.playing ? I.pause : I.play}</button><button class="ic s" data-a="fwd5">${I.fwd5}</button><button class="ic" data-a="next">${I.next}</button><button class="ic s" data-a="fadd">${I.plus}</button></div>
+  <div class="pills"><button class="pill on" data-a="toread">${I.read} Lire ici</button><button class="pill" data-a="prate">${S.rate}×</button><button class="pill${P.rep !== 1 ? ' on' : ''}" data-a="prep">${I.loop} Verset ${rp}</button><button class="pill${S.gap ? ' on' : ''}" data-a="pgap">Pause : ${gp}</button><button class="pill${P.loop ? ' on' : ''}" data-a="ploop">${I.loop} Liste</button><button class="pill" data-a="prec">${I.mic} ${rc.n.split(' (')[0]}</button><button class="pill${P.sleep || P.sleepEnd ? ' on' : ''}" data-a="psleep">${I.timer} Minuteur</button></div>`;
+  const r = $('#fseek'), d = au.duration || 0;
+  r.value = d ? au.currentTime / d * 1000 : 0; $('#ft0').textContent = fmt(au.currentTime); $('#ft1').textContent = fmt(d);
+  r.oninput = () => { r.dataset.drag = 1; };
+  r.onchange = () => { if (au.duration) au.currentTime = r.value / 1000 * au.duration; delete r.dataset.drag; };
+}
+au.addEventListener('loadedmetadata', () => { const e = $('#ft1'); if (e) e.textContent = fmt(au.duration); });
+
+/* ================= Téléchargements ================= */
+const DL = {};
+window.onDl = (folder, s, done, total) => {
+  const k = folder + ':' + s;
+  if (done >= total) { delete DL[k]; (S.dl[folder] = S.dl[folder] || []); if (!S.dl[folder].includes(s)) S.dl[folder].push(s); save(); toast('« ' + SU[s-1][2] + ' » disponible hors-ligne'); }
+  else if (done < 0) { delete DL[k]; toast('Téléchargement impossible (connexion ?)'); }
+  else DL[k] = {done, total};
+  const b = $('#dlb'); if (b && cur().r === 'surah' && cur().s === s) b.innerHTML = dlIcon(s, (S.dl[recNow().f] || []).includes(s));
+};
+function dlSurah(s) {
+  if (!AN || !AN.download) { toast('Téléchargement disponible dans l’appli Android'); return; }
+  const f = recNow().f, d = (S.dl[f] || []).includes(s);
+  if (DL[f + ':' + s]) { AN.cancelDl(); delete DL[f + ':' + s]; render(); return; }
+  if (d) {
+    openSheet('Supprimer le téléchargement ?', `<button class="row" data-a="rmdl" data-s="${s}"><div class="t"><b>Supprimer « ${SU[s-1][2]} » (${recNow().n.split(' (')[0]})</b></div></button>`);
+    return;
+  }
+  DL[f + ':' + s] = {done:0, total:cnt(s) + 1}; $('#dlb').innerHTML = dlIcon(s, false);
+  AN.download(f, s, cnt(s));
+}
+
+/* ================= Réglages ================= */
+function settings() {
+  const tg = (k, l, a) => `<div class="two"><label style="font-size:15px;color:var(--tx)">${l}</label><button class="tog${S[k] ? ' on' : ''}" data-a="stog" data-k="${k}"></button></div>`;
+  openSheet('Réglages', `${tg('tr','Phonétique (translittération)')}${tg('fr','Traduction française (Hamidullah)')}${tg('bism','Bismillah avant chaque sourate')}${tg('chain','Enchaîner la sourate suivante')}
+  <div class="two"><label>Taille de l’arabe : <b id="fsv">${S.fs}</b> px<input type="range" min="22" max="56" value="${S.fs}" id="fsr" style="width:100%;accent-color:var(--ac)"></div></div>
+  <div class="sub" style="padding:6px 18px 0">Thème</div><div class="chips" style="flex-wrap:wrap;overflow:visible;padding:6px 14px">${Object.keys(THEMES).map(k => `<button class="chip${S.theme === k ? ' on' : ''}" data-a="settheme" data-k="${k}">${THEMES[k].n}</button>`).join('')}</div>
+  <button class="row" data-a="prec"><div class="t"><b>Récitateur</b><span>${recNow().n}</span></div></button>
+  <button class="row" data-a="backup"><div class="t"><b>Sauvegarder / restaurer mes playlists</b><span>Code à copier-coller</span></div></button>`);
+  const r = $('#fsr'); r.oninput = () => { S.fs = +r.value; $('#fsv').textContent = S.fs; document.documentElement.style.setProperty('--fs', S.fs + 'px'); save(); };
+}
+function vopts() { settings(); }
+
+/* ================= Actions ================= */
+const sOf = el => { const v = el.closest('[data-s]'); return v ? [+v.dataset.s, +v.dataset.v] : [0, 0]; };
+const ACT = {
+  tab: el => tab(el.dataset.r),
+  pop: () => pop(),
+  osurah: el => go('surah', {s: +el.dataset.s}),
+  ojuz: el => go('juz', {j: +el.dataset.j}),
+  ofav: () => go('fav'), opl: el => go('pl', {id: +el.dataset.id}),
+  sfilter: el => { cur().f = el.dataset.f; render(); },
+  resume: () => resumeLast(),
+  settings, vopts,
+  toggle: () => toggle(), next: () => next(false), prev: () => prev(),
+  back5: () => seekBy(-5), fwd5: () => seekBy(5),
+  openfull: () => { ui(); $('#full').classList.add('open'); },
+  closefull: () => $('#full').classList.remove('open'),
+  splay: el => { const n = +el.dataset.s; if (playingSurah(n) && P.src && P.src.k === 's' && P.src.s === n) toggle(); else playSrc({k:'s', s:n}, 0, SU[n-1][2]); },
+  bism: el => { const n = +el.dataset.s; P.q = [[n, 0]]; P.src = {k:'b'}; P.title = SU[n-1][2]; playAt(0); },
+  jplay: el => playSrc({k:'j', j:+el.dataset.j}, 0, 'Juz’ ' + el.dataset.j),
+  favplay: () => playSrc({k:'fav'}, 0, 'Versets favoris'),
+  plplay: el => { const p = S.pls.find(x => x.id === +el.dataset.id); let idx = 0; if (el.dataset.i !== undefined) { for (let i = 0; i < +el.dataset.i; i++) idx += buildQ({k:'s', s:p.items[i].s, f:p.items[i].f, t:p.items[i].t}).length; } playSrc({k:'pl', id:p.id}, idx, p.name); },
+  vplay: el => { const [s, a] = sOf(el); if (cur().r === 'page') { closeSheet(); playPg(s, a); return; } if (P.src && P.src.k === 's' && P.src.s === s && P.q.length) { const i = P.q.findIndex(x => x[0] === s && x[1] === a); if (i >= 0) { playAt(i); return; } } playSrc({k:'s', s, start:a}, 0, SU[s-1][2]); },
+  vplay2: el => { const [s, a] = sOf(el); playSrc({k:'s', s, start:a}, 0, SU[s-1][2]); },
+  vfav: el => { const [s, a] = sOf(el), k = s + ':' + a, i = S.fav.indexOf(k); if (i >= 0) S.fav.splice(i, 1); else S.fav.push(k); save(); el.classList.toggle('on', i < 0); el.innerHTML = i < 0 ? I.heartf : I.heart; toast(i < 0 ? 'Ajouté aux favoris' : 'Retiré des favoris'); },
+  ffav: () => { const [s, a] = P.q[P.i]; const k = s + ':' + (a || 1), i = S.fav.indexOf(k); if (i >= 0) S.fav.splice(i, 1); else S.fav.push(k); save(); ui(); },
+  fadd: () => { const [s, a] = P.q[P.i]; addToPlaylistSheet({s, f:a || 1, t:a || 1}); },
+  vmenu: el => { const [s, a] = sOf(el); openSheet(`${SU[s-1][2]} · verset ${a}`,
+    `<button class="row" data-a="vplay" data-s="${s}" data-v="${a}">${I.play}<div class="t"><b>Lire à partir d’ici</b></div></button>
+     <button class="row" data-a="vbm2" data-s="${s}" data-v="${a}">${I.bm}<div class="t"><b>${hasBm(s, a) ? 'Retirer le signet' : 'Poser le signet ici'}</b></div></button>
+     <button class="row" data-a="vloop" data-s="${s}" data-v="${a}">${I.loop}<div class="t"><b>Répéter ce verset en boucle</b></div></button>
+     <button class="row" data-a="vadd" data-s="${s}" data-v="${a}">${I.plus}<div class="t"><b>Ajouter à une playlist</b></div></button>
+     <button class="row" data-a="vcopy" data-s="${s}" data-v="${a}">${I.book}<div class="t"><b>Copier le verset</b></div></button>`); },
+  vbm: el => {
+    const [s, a] = sOf(el), on = !hasBm(s, a);
+    if (on) S.bms.push({id: Date.now(), k:'v', s, a, p: pageOf(s, a), t: Date.now()}); else S.bms = S.bms.filter(b => !(b.k === 'v' && b.s === s && b.a === a));
+    save();
+    document.querySelectorAll(`.v[data-s="${s}"] .bmb`).forEach(b => { const on2 = hasBm(s, +b.closest('.v').dataset.v); b.classList.toggle('on', on2); b.innerHTML = on2 ? I.bmf : I.bm; });
+    verseEls(s, a).forEach(ay => { if (ay.classList.contains('ay')) ay.classList.toggle('bk', on); });
+    toast(on ? `Signet posé au verset ${a}` : 'Signet retiré');
+  },
+  bmgo: el => {
+    const s = +el.dataset.s, a = +el.dataset.v; if (!a) return;
+    if (cur().r !== 'surah' || cur().s !== s) go('surah', {s});
+    playSrc({k:'s', s, start:a}, 0, SU[s-1][2]);
+    setTimeout(() => { const e = document.getElementById('v' + s + '_' + a); if (e) e.scrollIntoView({block:'center'}); }, 80);
+  },
+  vbm2: el => { ACT.vbm(el); closeSheet(); },
+  odaily: () => go('daily'),
+  dopen: () => { const d = daily(); if (d) go('surah', {s: d.s}); },
+  dplay: () => { const d = daily(); if (d) playSrc({k:'s', s:d.s, f:d.f, t:d.t}, 0, dRef(d)); },
+  hzmode: el => { S.hz = el.dataset.k; save(); RND = null; render(); },
+  hznext: () => { draw(); render(); $('#view').scrollTop = 0; },
+  hzplay: () => playSrc({k:'s', s:RND.s, f:RND.f, t:RND.t}, 0, dRef(RND)),
+  hzopen: () => { const d = RND; go('surah', {s: d.s}); setTimeout(() => { const e = document.getElementById('v' + d.s + '_' + d.f); if (e && d.f > 1) e.scrollIntoView({block:'center'}); }, 80); },
+  ssort: el => { const k = el.dataset.k; if (S.sort === k) S.sortRev = !S.sortRev; else { S.sort = k; S.sortRev = false; } save(); render(); },
+  vloop: el => { const [s, a] = sOf(el); closeSheet(); playSrc({k:'s', s, f:a, t:a}, 0, SU[s-1][2], true); toast('Verset répété en boucle'); },
+  vadd: el => { const [s, a] = sOf(el); addToPlaylistSheet({s, f:a, t:a}); },
+  vcopy: el => { const [s, a] = sOf(el); const t = `${Q.a[s-1][a-1]}\n${Q.f[s-1][a-1]}\n(${SU[s-1][2]} ${s}:${a})`; try { navigator.clipboard.writeText(t); toast('Copié'); } catch(e) { toast('Copie impossible'); } closeSheet(); },
+  addsurah: el => { const s = +el.dataset.s; addToPlaylistSheet({s, f:1, t:cnt(s)}); },
+  addpl: el => addItem(+el.dataset.id, JSON.parse(el.dataset.item)),
+  newpl: el => { const item = JSON.parse(el.dataset.item); ask('Nom de la playlist', '', v => { const p = {id:Date.now(), name:v, items:[item]}; S.pls.push(p); save(); closeSheet(); toast('Playlist créée'); if (cur().r === 'lib') render(); }, 'Créer'); },
+  mkpl: () => ask('Nouvelle playlist', '', v => { S.pls.push({id:Date.now(), name:v, items:[]}); save(); closeSheet(); render(); }, 'Créer'),
+  renpl: el => { const p = S.pls.find(x => x.id === +el.dataset.id); ask('Renommer', p.name, v => { p.name = v; save(); closeSheet(); render(); }); },
+  delpl: el => openSheet('Supprimer cette playlist ?', `<button class="row" data-a="delpl2" data-id="${el.dataset.id}"><div class="t"><b style="color:#ff6b6b">Oui, supprimer</b></div></button>`),
+  delpl2: el => { S.pls = S.pls.filter(x => x.id !== +el.dataset.id); save(); closeSheet(); pop(); render(); },
+  pldel: el => { const p = S.pls.find(x => x.id === +el.dataset.id); p.items.splice(+el.dataset.i, 1); save(); render(); },
+  plup: el => { const p = S.pls.find(x => x.id === +el.dataset.id), i = +el.dataset.i; if (i > 0) { [p.items[i-1], p.items[i]] = [p.items[i], p.items[i-1]]; save(); render(); } },
+  askok: () => { const v = $('#askin').value.trim(); if (v && window._askcb) window._askcb(v); },
+  range: el => {
+    const s = +el.dataset.s, n = cnt(s), opts = k => Array.from({length:n}, (_, i) => `<option value="${i+1}"${(k === 't' ? i + 1 === Math.min(n, 5) : i === 0) ? ' selected' : ''}>${i+1}</option>`).join('');
+    openSheet('Passage de ' + esc(SU[s-1][2]), `<div class="two"><label>Du verset<select id="rf" style="width:100%">${opts('f')}</select></label><label>Au verset<select id="rt" style="width:100%">${opts('t')}</select></label></div>
+      <div class="btn" data-a="rplay" data-s="${s}" data-loop="1">Lire en boucle</div><div class="btn g" data-a="rplay" data-s="${s}">Lire une fois</div><div class="btn g" data-a="radd" data-s="${s}">Ajouter à une playlist</div>`); },
+  rplay: el => { const s = +el.dataset.s; let f = +$('#rf').value, t = +$('#rt').value; if (t < f) [f, t] = [t, f]; closeSheet(); playSrc({k:'s', s, f, t}, 0, `${SU[s-1][2]} ${f}–${t}`, !!el.dataset.loop); if (el.dataset.loop) toast('Passage en boucle'); },
+  radd: el => { const s = +el.dataset.s; let f = +$('#rf').value, t = +$('#rt').value; if (t < f) [f, t] = [t, f]; addToPlaylistSheet({s, f, t}); },
+  dlsurah: el => dlSurah(+el.dataset.s),
+  rmdl: el => { const s = +el.dataset.s, f = recNow().f; if (AN && AN.removeSurah) AN.removeSurah(f, s, cnt(s)); S.dl[f] = (S.dl[f] || []).filter(x => x !== s); save(); closeSheet(); render(); toast('Téléchargement supprimé'); },
+  prate: () => openSheet('Vitesse de lecture', RATES.map(r => `<button class="row" data-a="setrate" data-r="${r}"><div class="t"><b${r === S.rate ? ' style="color:var(--ac)"' : ''}>${r}×${r === 1 ? ' (normal)' : ''}</b></div></button>`).join('')),
+  setrate: el => { setRate(+el.dataset.r); closeSheet(); },
+  prep: () => openSheet('Répéter chaque verset', REPS.map(r => `<button class="row" data-a="setrep" data-r="${r}"><div class="t"><b${r === P.rep ? ' style="color:var(--ac)"' : ''}>${r === 0 ? 'En boucle (infini)' : r === 1 ? 'Une fois (normal)' : r + ' fois'}</b></div></button>`).join('')),
+  setrep: el => { P.rep = +el.dataset.r; S.rep = P.rep; P.left = P.rep; save(); closeSheet(); ui(); },
+  pgap: () => openSheet('Silence entre les répétitions', `<div class="sub" style="padding:0 18px 8px">Pour répéter après le récitateur (mémorisation).</div>` + GAPS.map(g => `<button class="row" data-a="setgap" data-g="${g}"><div class="t"><b${g === S.gap ? ' style="color:var(--ac)"' : ''}>${g === 'dur' ? 'Durée du verset (à toi de réciter)' : g === 0 ? 'Aucun' : g + ' secondes'}</b></div></button>`).join('')),
+  setgap: el => { S.gap = el.dataset.g === 'dur' ? 'dur' : +el.dataset.g; save(); closeSheet(); ui(); },
+  ploop: () => { P.loop = !P.loop; toast(P.loop ? 'La liste tourne en boucle' : 'Boucle de la liste désactivée'); ui(); },
+  prec: () => openSheet('Récitateur', REC.map(r => `<button class="row" data-a="setrec" data-id="${r.id}"><div class="t"><b${r.id === S.rec ? ' style="color:var(--ac)"' : ''}>${r.n}</b></div></button>`).join('')),
+  setrec: el => { S.rec = el.dataset.id; save(); closeSheet(); if (P.i >= 0) { const t = au.currentTime, was = P.playing; P.left = P.rep; loadAudio(P.q[P.i][0], P.q[P.i][1]); if (!was) setTimeout(() => au.pause(), 50); } ui(); render(); },
+  psleep: () => openSheet('Minuteur', [['Désactivé', 0], ['15 minutes', 15], ['30 minutes', 30], ['1 heure', 60], ['Fin de la sourate', 'end']].map(([l, v]) => `<button class="row" data-a="setsleep" data-m="${v}"><div class="t"><b>${l}</b></div></button>`).join('')),
+  setsleep: el => { closeSheet(); setSleep(el.dataset.m === 'end' ? 'end' : +el.dataset.m); },
+  settheme: el => { S.theme = el.dataset.k; save(); applyTheme(); settings(); },
+  stog: el => { const k = el.dataset.k; S[k] = !S[k]; save(); el.classList.toggle('on', S[k]); render(); },
+  backup: () => openSheet('Sauvegarde', `<div class="sub" style="padding:0 18px">Copie ce code pour le coller sur un autre téléphone, ou colle un code pour restaurer.</div><input type="text" id="bk" value="${esc(btoa(unescape(encodeURIComponent(JSON.stringify({pls:S.pls, fav:S.fav, bms:S.bms, kh:S.kh})))))}"><div class="btn" data-a="bkcopy">Copier le code</div><div class="btn g" data-a="bkrestore">Restaurer depuis le code collé</div>`),
+  bkcopy: () => { try { navigator.clipboard.writeText($('#bk').value); toast('Code copié'); } catch(e) { $('#bk').select(); } },
+  popage: el => openPage(+el.dataset.p),
+  toread: () => { const h = heardAt(); if (!h) return; $('#full').classList.remove('open'); closeSheet(); openPage(pageOf(h[0], h[1]), h); },
+  pnext: () => turn(1), pprev: () => turn(-1),
+  pread: () => { const k = S.kh, p = cur().p; if (k.done[p-1] === '1') { k.done = k.done.slice(0, p - 1) + '0' + k.done.slice(p); const d = dstr(new Date()); if (k.log[d] > 0) k.log[d]--; save(); } else markRead(p); render(); },
+  pbm: () => { const p = cur().p, i = S.bms.findIndex(b => b.k === 'p' && b.p === p); if (i >= 0) { S.bms.splice(i, 1); toast('Signet de page retiré'); } else { S.bms.push({id: Date.now(), k:'p', s:Q.pg[p-1][0], a:Q.pg[p-1][1], p, t: Date.now()}); toast('Signet posé sur la page ' + p); } save(); const sc = $('#view').scrollTop; render(); $('#view').scrollTop = sc; },
+  rview: () => { S.rview = {mushaf:'page', page:'ayah', ayah:'mushaf'}[S.rview] || 'mushaf'; save(); render(); $('#view').scrollTop = 0; toast({mushaf:'Mushaf (page entière)', page:'Texte (taille réglable)', ayah:'Verset par verset'}[S.rview]); },
+  zmode: () => { S.zm = S.zm === 'large' ? 'full' : 'large'; save(); render(); toast(S.zm === 'large' ? 'Page large (moins de marge)' : 'Page entière'); },
+  side: el => side(el.dataset.k),
+  allpages: () => AN.allPages(imgUrl, t => { const e = $('#allp'); if (e) e.textContent = t; }),
+  setzm: el => { S.zm = el.dataset.k; save(); render(); ACT.rset(); },
+  setrview: el => { S.rview = el.dataset.k; save(); render(); ACT.rset(); },
+  rdfs: () => { RD.fs = !RD.fs; render(); },
+  ay: el => {
+    const [s, a] = sOf(el), pg = pageOf(s, a);
+    openSheet(`${esc(SU[s-1][2])} · verset ${a} <span class="sub">· page ${pg}</span>`,
+      `<div style="padding:0 18px 8px;font-size:14px;line-height:1.5"><div class="trn" style="font-style:italic;color:var(--sub)">${esc(Q.t[s-1][a-1])}</div><div class="frn">${esc(Q.f[s-1][a-1])}</div></div>
+      <button class="row" data-a="vplay" data-s="${s}" data-v="${a}">${I.play}<div class="t"><b>Écouter à partir d’ici</b></div></button>
+      <button class="row" data-a="vbm2" data-s="${s}" data-v="${a}">${I.bm}<div class="t"><b>${hasBm(s, a) ? 'Retirer le signet' : 'Poser un signet ici'}</b></div></button>
+      <button class="row" data-a="afav" data-s="${s}" data-v="${a}">${I.heart}<div class="t"><b>${S.fav.includes(s + ':' + a) ? 'Retirer des favoris' : 'Ajouter aux favoris'}</b></div></button>
+      <button class="row" data-a="vloop" data-s="${s}" data-v="${a}">${I.loop}<div class="t"><b>Répéter ce verset en boucle</b></div></button>
+      <button class="row" data-a="vadd" data-s="${s}" data-v="${a}">${I.plus}<div class="t"><b>Ajouter à une playlist</b></div></button>
+      <button class="row" data-a="vcopy" data-s="${s}" data-v="${a}">${I.book}<div class="t"><b>Copier le verset</b></div></button>`);
+  },
+  afav: el => { const [s, a] = sOf(el), k = s + ':' + a, i = S.fav.indexOf(k); if (i >= 0) S.fav.splice(i, 1); else S.fav.push(k); save(); closeSheet(); toast(i < 0 ? 'Ajouté aux favoris' : 'Retiré des favoris'); },
+  ppage: () => {   // pause si quelque chose joue ; sinon reprise sur cette page, ou lecture de la page affichée
+    const p = cur().p, it = P.i >= 0 ? P.q[P.i] : null;
+    if (P.playing || (it && P.src && P.src.k === 'pg' && pageOf(it[0], it[1] || 1) === p)) toggle(); else playSrc({k:'pg', p}, 0, 'Page ' + p);
+  },
+  bmopen: el => { const b = S.bms.find(x => x.id === +el.dataset.id); if (b) openPage(b.k === 'p' ? b.p : pageOf(b.s, b.a), b.k === 'v' ? [b.s, b.a] : null); },
+  bmdel: el => { S.bms = S.bms.filter(x => x.id !== +el.dataset.id); save(); render(); toast('Signet supprimé'); },
+  goto: () => {
+    const so = SU.map(s => `<option value="${s[0]}">${s[0]}. ${esc(s[2])}</option>`).join('');
+    openSheet('Aller à…', `<div class="two"><label>Page (1–604)<input type="text" id="gp" inputmode="numeric" style="margin:4px 0 0;width:100%"></label><div class="btn" style="margin:18px 0 0;flex:none" data-a="gopage">Aller</div></div>
+      <div class="two"><label>Juz’<select id="gj" style="width:100%">${JUZ.map((_, i) => `<option value="${i+1}">Juz’ ${i+1}</option>`).join('')}</select></label><label>Hizb<select id="gh" style="width:100%">${Array.from({length:60}, (_, i) => `<option value="${i+1}">Hizb ${i+1}</option>`).join('')}</select></label></div>
+      <div class="two"><div class="btn g" style="flex:1;margin:0" data-a="gojuz">Aller au Juz’</div><div class="btn g" style="flex:1;margin:0" data-a="gohizb">Aller au Hizb</div></div>
+      <div class="two"><label>Sourate<select id="gs" style="width:100%">${so}</select></label><label>Verset<input type="text" id="gv" inputmode="numeric" placeholder="1" style="margin:4px 0 0;width:100%"></label></div>
+      <div class="btn" data-a="gosurah">Aller à la sourate / au verset</div>`);
+  },
+  gopage: () => { const p = parseInt($('#gp').value, 10); if (!(p >= 1 && p <= 604)) { toast('Page entre 1 et 604'); return; } closeSheet(); openPage(p); },
+  gojuz: () => { const j = +$('#gj').value; closeSheet(); openPage(pageOf(JUZ[j-1][0], JUZ[j-1][1])); },
+  gohizb: () => { const h = +$('#gh').value, q = Q.hz[(h - 1) * 4]; closeSheet(); openPage(pageOf(q[0], q[1])); },
+  gosurah: () => { const s = +$('#gs').value; let a = parseInt($('#gv').value, 10); if (!(a >= 1 && a <= cnt(s))) a = 1; closeSheet(); openPage(pageOf(s, a), a > 1 ? [s, a] : null); },
+  rset: () => {
+    const md = [['theme','Thème de l’appli'],['sepia','Sépia'],['paper','Papier']];
+    openSheet('Lecture', `<div class="sub" style="padding:0 18px">Affichage</div><div class="chips" style="flex-wrap:wrap;overflow:visible;padding:6px 14px">${[['mushaf','Mushaf'],['page','Texte'],['ayah','Verset par verset']].map(([k, l]) => `<button class="chip${S.rview === k ? ' on' : ''}" data-a="setrview" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="sub" style="padding:0 18px">Taille de la page (Mushaf)</div><div class="chips" style="flex-wrap:wrap;overflow:visible;padding:6px 14px">${[['full','Page entière'],['large','Large (moins de marge)']].map(([k, l]) => `<button class="chip${S.zm === k ? ' on' : ''}" data-a="setzm" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="sub" style="padding:0 18px">Fond de la page</div><div class="chips" style="flex-wrap:wrap;overflow:visible;padding:6px 14px">${md.map(([k, l]) => `<button class="chip${S.rm === k ? ' on' : ''}" data-a="setrm" data-k="${k}">${l}</button>`).join('')}</div>
+      <div class="two"><label>Taille (vue Texte) : <b id="rfv">${S.rfs}</b> px<input type="range" min="20" max="48" value="${S.rfs}" id="rfr" style="width:100%;accent-color:var(--ac)"></label></div>
+      <div class="two"><label>Luminosité du texte : <b id="rbv">${S.rbr}</b> %<input type="range" min="40" max="100" value="${S.rbr}" id="rbr" style="width:100%;accent-color:var(--ac)"></label></div>
+      <div class="two"><label style="font-size:15px;color:var(--tx)">Traduction sous la page</label><button class="tog${S.rtr ? ' on' : ''}" data-a="stog" data-k="rtr"></button></div>
+      <button class="row" data-a="rdfs2">${I.full}<div class="t"><b>Plein écran</b><span>Retour : bouton ✕${window.WEB ? '' : ' ou retour Android'}</span></div></button>
+      ${window.WEB ? `<button class="row" data-a="allpages">${I.dl}<div class="t"><b>Garder tout le Mushaf hors-ligne</b><span id="allp">Les 604 pages, environ 55 Mo</span></div></button>` : ''}
+      <div class="sub" style="padding:4px 18px 6px">Astuce : glisse le doigt vers la droite pour la page suivante, vers la gauche pour la précédente.</div>`);
+    const f = $('#rfr'), b = $('#rbr');
+    f.oninput = () => { S.rfs = +f.value; $('#rfv').textContent = S.rfs; const m = $('.mp'); if (m) m.style.fontSize = S.rfs + 'px'; save(); };
+    b.oninput = () => { S.rbr = +b.value; $('#rbv').textContent = S.rbr; const m = $('.rpage') || $('.mqp'); if (m) m.style.filter = `brightness(${S.rbr}%)`; save(); };
+  },
+  setrm: el => { S.rm = el.dataset.k; save(); const sc = $('#view').scrollTop; render(); $('#view').scrollTop = sc; ACT.rset(); },
+  rdfs2: () => { closeSheet(); if (cur().r !== 'page') openPage(S.rp || 1); RD.fs = true; render(); },
+  khset: () => {
+    const k = S.kh, ds = [7, 10, 15, 20, 30, 40, 60, 90];
+    openSheet(k ? 'Modifier l’objectif' : 'Finir le Coran en…', ds.map(d => `<button class="row" data-a="khgo" data-d="${d}"><div class="t"><b>${d} jours</b><span>${Math.ceil(604 / d)} pages par jour (≈ ${Math.max(1, Math.round(604 / d / 20 * 10) / 10)} Juz’/jour)</span></div></button>`).join('')
+      + (k ? `<button class="row" data-a="khreset"><div class="t"><b>Recommencer à zéro</b><span>Efface la progression</span></div></button><button class="row" data-a="khstop"><div class="t"><b style="color:#ff6b6b">Arrêter l’objectif</b></div></button>` : ''));
+  },
+  khgo: el => { const d = +el.dataset.d; if (S.kh) S.kh.days = d; else S.kh = {start: new Date().setHours(0, 0, 0, 0), days: d, done: '0'.repeat(604), log: {}}; save(); closeSheet(); render(); toast('Objectif : ' + d + ' jours'); },
+  khreset: () => { S.kh = {start: new Date().setHours(0, 0, 0, 0), days: S.kh.days, done: '0'.repeat(604), log: {}}; save(); closeSheet(); render(); },
+  khstop: () => { S.kh = null; save(); closeSheet(); render(); },
+  bkrestore: () => { try { const d = JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim())))); if (Array.isArray(d.pls)) S.pls = d.pls; if (Array.isArray(d.fav)) S.fav = d.fav; if (Array.isArray(d.bms)) S.bms = d.bms; if (d.kh) S.kh = d.kh; save(); closeSheet(); render(); toast('Sauvegarde restaurée'); } catch(e) { toast('Code invalide'); } }
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const f = ACT[t.dataset.a]; if (f) { e.stopPropagation(); f(t, e); }
+});
+
+function playPg(s, a) {
+  if (P.src && P.src.k === 'pg' && P.q.length) { const i = P.q.findIndex(x => x[0] === s && x[1] === a); if (i >= 0) { playAt(i); return; } }
+  const p = pageOf(s, a); playSrc({k:'pg', p, st:[s, a]}, 0, 'Page ' + p);
+}
+/* glisser pour tourner la page (convention du Mushaf : vers la droite = page suivante) */
+let TX = null;
+$('#view').addEventListener('touchstart', e => { TX = (cur().r === 'page' && e.touches.length === 1) ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, {passive:true});
+$('#view').addEventListener('touchend', e => {
+  if (!TX || cur().r !== 'page') return;
+  const t = e.changedTouches[0], dx = t.clientX - TX[0], dy = t.clientY - TX[1]; TX = null;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && String(window.getSelection()) === '') turn(dx > 0 ? 1 : -1);
+}, {passive:true});
+
+/* ================= Démarrage ================= */
+applyTheme(); render(); ui();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cur().r === 'home') render(); });
+</script>
+</body>
+</html>
